@@ -1,8 +1,8 @@
 {
   "kind": "studio-and-popup",
-  "startedAt": "2026-12-31T08:42:04.913Z",
-  "finishedAt": "2026-12-31T08:43:39.477Z",
-  "durationMs": 94564,
+  "startedAt": "2026-12-31T09:05:37.824Z",
+  "finishedAt": "2026-12-31T09:07:03.403Z",
+  "durationMs": 85579,
   "environment": {
     "chrome": "Chrome/159.0.0.0",
     "headless": true,
@@ -25,7 +25,7 @@
     {
       "name": "studio-boots",
       "pass": true,
-      "detail": "api exposed after 11049 ms, all 4 MediaPipe models ready after 15.1 s (cold start, includes WASM/model init)"
+      "detail": "api exposed after 10972 ms, all 4 MediaPipe models ready after 14 s (cold start, includes WASM/model init)"
     },
     {
       "name": "trackers-ready",
@@ -35,7 +35,7 @@
     {
       "name": "ticker-truthful-fps",
       "pass": true,
-      "detail": "median 17 fps at 854x480 (performance)"
+      "detail": "median 18.6 fps at 854x480 (performance)"
     },
     {
       "name": "camera-source-live",
@@ -70,7 +70,7 @@
     {
       "name": "transform-overlay",
       "pass": true,
-      "detail": "overlay \"SORCERER SUPREME\" progress 10%"
+      "detail": "overlay \"SORCERER SUPREME\" shown at 23% progress (2 activation(s) recorded)"
     },
     {
       "name": "equip-each-universe",
@@ -80,17 +80,17 @@
     {
       "name": "ability-key-1",
       "pass": true,
-      "detail": "\"Repulsor Blast\" cast, cooldown 2783 ms (422 ms after key)"
+      "detail": "\"Repulsor Blast\" cast, cooldown 2617 ms (588 ms after key)"
     },
     {
       "name": "ability-wheel-active-class",
       "pass": true,
-      "detail": "[\"ab-card fired active\",\"ab-card\",\"ab-card\"]"
+      "detail": "[\"ab-card active\",\"ab-card\",\"ab-card\"]"
     },
     {
       "name": "ability-cooldown-blocked",
       "pass": true,
-      "detail": "toast: \"Repulsor Blast is recharging — 2.8s left\""
+      "detail": "toast: \"Repulsor Blast is recharging — 2.6s left\""
     },
     {
       "name": "ability-wheel-click",
@@ -115,7 +115,7 @@
     {
       "name": "transform-replay-key-T",
       "pass": true,
-      "detail": "overlay on at 14% → cleared after 2600 ms"
+      "detail": "overlay \"NANO ASSEMBLY\" shown at 0% progress → cleared after 2600 ms"
     },
     {
       "name": "fx-quality-preset",
@@ -140,12 +140,12 @@
     {
       "name": "battle-clash",
       "pass": true,
-      "detail": "\"Goku  ⚔  Superman\" · casts=[\"A:Nano Assembly\",\"B:Shield of Latveria\",\"A:Ultra Instinct\",\"B:Solar Flare\",\"A:Ultra Instinct\",\"B:Solar Flare\",\"B:Solar Flare\"] · score={\"a\":2,\"b\":3}"
+      "detail": "\"Goku  ⚔  Superman\" · casts=[\"A:Ultra Instinct\",\"B:Solar Flare\",\"A:Ultra Instinct\",\"B:Solar Flare\",\"B:Solar Flare\"] · score={\"a\":2,\"b\":3}"
     },
     {
       "name": "battle-next-clash-scheduled",
       "pass": true,
-      "detail": "clash timer HUD: \"⚡ CLASH!!\""
+      "detail": "clash timer HUD: \"CLASH IN 4.4s\""
     },
     {
       "name": "battle-auto-abilities",
@@ -170,17 +170,17 @@
     {
       "name": "forge-open-live-preview",
       "pass": true,
-      "detail": "preview \"Nova Sovereign\" (custom-mybbh0ic) is on stage; 7 text inputs, 15 selects"
+      "detail": "preview \"Nova Sovereign\" (custom-mybcb3ff) is on stage; 7 text inputs, 15 selects"
     },
     {
       "name": "forge-edit-preview",
       "pass": true,
-      "detail": "{\"name\":\"Test Sentinel\",\"id\":\"custom-mybbh0ic\",\"custom\":true,\"abilities\":[\"Starfall Cannon [shield · peace · near_face]\",\"Event Horizon [shield · finger_cross · any]\",\"Supernova Domain [domain · two_palms · any]\"],\"head\":\"custom:crown:spiky:#e2e8f0\",\"weapon\":\"katana\"}"
+      "detail": "{\"name\":\"Test Sentinel\",\"id\":\"custom-mybcb3ff\",\"custom\":true,\"abilities\":[\"Starfall Cannon [shield · peace · near_face]\",\"Event Horizon [shield · finger_cross · any]\",\"Supernova Domain [domain · two_palms · any]\"],\"head\":\"custom:crown:spiky:#e2e8f0\",\"weapon\":\"katana\"}"
     },
     {
       "name": "forge-save-equip",
       "pass": true,
-      "detail": "stored=1 (\"Test Sentinel\", 3 abilities) · equipped=custom-mybbh0ic · custom rail count=1 · saved cards=1"
+      "detail": "stored=1 (\"Test Sentinel\", 3 abilities) · equipped=custom-mybcb3ff · custom rail count=1 · saved cards=1"
     },
     {
       "name": "custom-in-gallery",
@@ -236,8 +236,8 @@
   "benchmark": {
     "source": "studio.html, fake camera device, headless=true",
     "note": "Auto quality starts at balanced (1280x720) and may downgrade to performance (854x480) + staggered heavy tracking when measured FPS stays below 24. FPS uses real wall-clock frame time.",
-    "coldBootMs": 15113,
-    "apiExposedMs": 11049,
+    "coldBootMs": 13956,
+    "apiExposedMs": 10972,
     "quality": "performance",
     "settingsQuality": "auto",
     "heavyTracking": true,
@@ -251,85 +251,85 @@
     },
     "samples": [
       {
-        "t": 23393,
-        "fps": 15.2,
-        "renderMs": 1,
-        "trackingMs": 60.6,
-        "processMs": 61.7,
-        "frames": 149,
-        "dropped": 75,
+        "t": 22591,
+        "fps": 18.6,
+        "renderMs": 1.5,
+        "trackingMs": 44.3,
+        "processMs": 45.8,
+        "frames": 173,
+        "dropped": 61,
         "quality": "performance",
         "heavyTracking": true,
         "resolution": "854x480"
       },
       {
-        "t": 24569,
+        "t": 23660,
+        "fps": 20.8,
+        "renderMs": 1.2,
+        "trackingMs": 40.3,
+        "processMs": 41.5,
+        "frames": 192,
+        "dropped": 69,
+        "quality": "performance",
+        "heavyTracking": true,
+        "resolution": "854x480"
+      },
+      {
+        "t": 24684,
+        "fps": 22.6,
+        "renderMs": 1.7,
+        "trackingMs": 36.2,
+        "processMs": 38,
+        "frames": 213,
+        "dropped": 74,
+        "quality": "performance",
+        "heavyTracking": true,
+        "resolution": "854x480"
+      },
+      {
+        "t": 25700,
+        "fps": 21.9,
+        "renderMs": 1.4,
+        "trackingMs": 35.4,
+        "processMs": 36.8,
+        "frames": 235,
+        "dropped": 81,
+        "quality": "performance",
+        "heavyTracking": true,
+        "resolution": "854x480"
+      },
+      {
+        "t": 26718,
         "fps": 17,
-        "renderMs": 0.9,
-        "trackingMs": 52.6,
-        "processMs": 53.5,
-        "frames": 168,
-        "dropped": 84,
+        "renderMs": 1.2,
+        "trackingMs": 49.1,
+        "processMs": 50.4,
+        "frames": 252,
+        "dropped": 90,
         "quality": "performance",
         "heavyTracking": true,
         "resolution": "854x480"
       },
       {
-        "t": 25589,
-        "fps": 19,
+        "t": 27786,
+        "fps": 17.1,
+        "renderMs": 2.7,
+        "trackingMs": 52.8,
+        "processMs": 55.5,
+        "frames": 272,
+        "dropped": 96,
+        "quality": "performance",
+        "heavyTracking": true,
+        "resolution": "854x480"
+      },
+      {
+        "t": 28900,
+        "fps": 17.5,
         "renderMs": 1.1,
-        "trackingMs": 43.3,
-        "processMs": 44.4,
-        "frames": 188,
-        "dropped": 91,
-        "quality": "performance",
-        "heavyTracking": true,
-        "resolution": "854x480"
-      },
-      {
-        "t": 26652,
-        "fps": 21.7,
-        "renderMs": 0.9,
-        "trackingMs": 37.9,
-        "processMs": 38.8,
-        "frames": 208,
-        "dropped": 97,
-        "quality": "performance",
-        "heavyTracking": true,
-        "resolution": "854x480"
-      },
-      {
-        "t": 27702,
-        "fps": 20.2,
-        "renderMs": 1.3,
-        "trackingMs": 38.9,
-        "processMs": 40.2,
-        "frames": 230,
-        "dropped": 106,
-        "quality": "performance",
-        "heavyTracking": true,
-        "resolution": "854x480"
-      },
-      {
-        "t": 28810,
-        "fps": 12.7,
-        "renderMs": 1,
-        "trackingMs": 73.8,
-        "processMs": 74.8,
-        "frames": 245,
-        "dropped": 118,
-        "quality": "performance",
-        "heavyTracking": true,
-        "resolution": "854x480"
-      },
-      {
-        "t": 29961,
-        "fps": 13.9,
-        "renderMs": 1.6,
-        "trackingMs": 63.7,
-        "processMs": 65.4,
-        "frames": 262,
-        "dropped": 127,
+        "trackingMs": 51.2,
+        "processMs": 52.3,
+        "frames": 293,
+        "dropped": 105,
         "quality": "performance",
         "heavyTracking": true,
         "resolution": "854x480"
@@ -337,24 +337,24 @@
     ],
     "summary": {
       "fps": {
-        "min": 12.7,
-        "median": 17,
-        "max": 21.7
+        "min": 17,
+        "median": 18.6,
+        "max": 22.6
       },
       "renderMs": {
-        "min": 0.9,
-        "median": 1,
-        "max": 1.6
+        "min": 1.1,
+        "median": 1.4,
+        "max": 2.7
       },
       "trackingMsPerFrame": {
-        "min": 37.9,
-        "median": 52.6,
-        "max": 73.8
+        "min": 35.4,
+        "median": 44.3,
+        "max": 52.8
       },
       "processMsPerFrame": {
-        "min": 38.8,
-        "median": 53.5,
-        "max": 74.8
+        "min": 36.8,
+        "median": 45.8,
+        "max": 55.5
       }
     }
   },

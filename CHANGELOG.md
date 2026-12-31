@@ -59,10 +59,10 @@ Meet camera replacement.
 - `npm run all` on Windows 11 with Chrome 159 (headless, MediaPipe CPU delegate, fake camera):
   typecheck clean, **71/71** unit tests, **43/43** Studio/popup checks, **16/16** Meet harness
   checks, 0 runtime errors, 25-file ZIP with `manifest.json` at the root.
-- Studio steady state at auto-selected `performance` 854×480 + heavy tracking: **12.7 / 17.0 /
-  21.7 fps** (min/median/max); render **1.0 ms** median, tracking **52.6 ms** median.
-- Meet harness: engine ready in **642 ms**, first processed frame **10.7 s** after enabling,
-  toggle-off relayed in **634 ms**, engine canvas vs Meet stream grid difference **0.47**.
+- Studio steady state at auto-selected `performance` 854×480 + heavy tracking: **17.0 / 18.6 /
+  22.6 fps** (min/median/max); render **1.4 ms** median, tracking **44.3 ms** median.
+- Meet harness: engine ready in **411 ms**, first processed frame **10.0 s** after enabling,
+  toggle-off relayed in **518 ms**, engine canvas vs Meet stream grid difference **0.81**.
 - Honest limits are documented in [README.md](README.md#honest-limitations) and
   [docs/BENCHMARKS.md](docs/BENCHMARKS.md#7-limitations-and-what-was-not-measured): no live
   signed-in Meet call, no physical webcam/hands in automated runs, no second camera, CPU-delegate

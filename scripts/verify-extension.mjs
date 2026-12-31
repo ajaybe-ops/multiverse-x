@@ -88,6 +88,38 @@ function check(name, pass, detail = '') {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ` — ${detail}` : ''}`);
 }
 
+/** Record every activation of the transformation overlay without relying on frame timing. */
+async function armTransformOverlayRecorder(page) {
+  await page.evaluate(() => {
+    const el = document.querySelector('#ov-transform');
+    window.__mvxTfObs?.disconnect();
+    window.__mvxTfSeen = [];
+    window.__mvxTfObs = new MutationObserver(() => {
+      if (el.classList.contains('on')) {
+        window.__mvxTfSeen.push({ name: document.querySelector('#tf-name').textContent, fill: document.querySelector('#tf-fill').style.width });
+      }
+    });
+    window.__mvxTfObs.observe(el, { attributes: true, attributeFilter: ['class'] });
+  });
+}
+
+/**
+ * Wait until the overlay has been shown for `name` and return the state captured at that moment.
+ * The overlay is painted by a 100 ms UI interval and can be missed by a polling + round-trip race on
+ * slow (software-rendered) CI machines, so the activation itself is recorded by the observer.
+ */
+async function waitForTransformOverlay(page, name, timeout = 6000) {
+  await page
+    .waitForFunction((n) => (window.__mvxTfSeen || []).some((s) => s.name === n), name, { timeout, polling: 50 })
+    .catch(() => {});
+  return page.evaluate(() => {
+    window.__mvxTfObs?.disconnect();
+    const seen = window.__mvxTfSeen || [];
+    const last = seen[seen.length - 1];
+    return { on: seen.length > 0, count: seen.length, name: last?.name ?? '', fill: last?.fill ?? '0%' };
+  });
+}
+
 function percentile(values, p) {
   if (!values.length) return 0;
   const sorted = [...values].sort((a, b) => a - b);
@@ -271,6 +303,7 @@ try {
   await page.waitForFunction(() => document.querySelectorAll('#gallery-grid .char-card').length === 31, null, { timeout: 5000 });
 
   // Click Doctor Strange → transformation cinematic plays, HUD + wheel update.
+  await armTransformOverlayRecorder(page);
   await page.locator('#gallery-grid .char-card[data-id="doctor-strange"]').click();
   await page.waitForFunction(() => window.__mvx.state.characterId === 'doctor-strange' && window.__mvx.engine.getCharacter('A')?.id === 'doctor-strange', null, { timeout: 5000 });
   const equipInfo = await page.evaluate(() => {
@@ -288,13 +321,9 @@ try {
   });
   check('equip-card-click', equipInfo.hudName === 'Doctor Strange' && equipInfo.heroName === 'Doctor Strange' && JSON.stringify(equipInfo.wheel) === JSON.stringify(equipInfo.abilities), `HUD="${equipInfo.hudName}", wheel=${JSON.stringify(equipInfo.wheel)}`);
   check('transform-cinematic', equipInfo.transformActive === true, `"${equipInfo.transformName}" active immediately after equipping`);
-  // The overlay is painted on the render loop (slow in headless CPU mode) — wait for it to switch on.
-  await page.waitForFunction(() => document.querySelector('#ov-transform').classList.contains('on'), null, { timeout: 4000 }).catch(() => {});
-  const tfOverlayOn = await page.evaluate(() => {
-    const el = document.querySelector('#ov-transform');
-    return { on: el.classList.contains('on'), name: document.querySelector('#tf-name').textContent, fill: document.querySelector('#tf-fill').style.width };
-  });
-  check('transform-overlay', tfOverlayOn.on && tfOverlayOn.name === equipInfo.transformName, `overlay "${tfOverlayOn.name}" progress ${tfOverlayOn.fill}`);
+  // The overlay is painted by the UI interval (slow in headless/software-rendered mode) — wait for it to switch on.
+  const tfOverlayOn = await waitForTransformOverlay(page, equipInfo.transformName);
+  check('transform-overlay', tfOverlayOn.on && tfOverlayOn.name === equipInfo.transformName, `overlay "${tfOverlayOn.name}" shown at ${tfOverlayOn.fill} progress (${tfOverlayOn.count} activation(s) recorded)`);
 
   // One legend from every universe: card click → engine + wheel stay consistent.
   const perUniverse = {};
@@ -334,10 +363,21 @@ try {
     };
   });
   check('ability-key-1', cast1.phases[0] === 'active' && cast1.ev.name === cast1.names[0] && cast1.ev.source === 'manual', `"${cast1.ev.name}" cast, cooldown ${Math.round(cast1.cooldown)} ms (${Date.now() - tCast} ms after key)`);
-  // The wheel classes are refreshed on the engine's render loop, which can run at 5-10 fps in
-  // headless CPU mode — wait for the active class instead of assuming a fixed frame time.
-  await page.waitForFunction(() => document.querySelector('#ov-wheel .ab-card')?.classList.contains('active') === true, null, { timeout: 4000 }).catch(() => {});
-  const cardStates = await page.evaluate(() => [...document.querySelectorAll('#ov-wheel .ab-card')].map((c) => c.className));
+  // The wheel classes are refreshed by the UI interval, which can be slow in headless CPU mode.
+  // Poll inside the page and snapshot the classes in the same turn that the active class is seen,
+  // so a slow round-trip can never observe the state after the ability has already ended.
+  const cardStates = await page.evaluate(async () => {
+    const active = /(^|\s)active(\s|$)/;
+    const read = () => [...document.querySelectorAll('#ov-wheel .ab-card')].map((c) => c.className);
+    const deadline = performance.now() + 4000;
+    let states = read();
+    while (performance.now() < deadline) {
+      if (states.some((c) => active.test(c))) break;
+      await new Promise((r) => setTimeout(r, 25));
+      states = read();
+    }
+    return states;
+  });
   const activeRe = /(^|\s)active(\s|$)/;
   check('ability-wheel-active-class', cardStates.length === 3 && activeRe.test(cardStates[0]) && cardStates.filter((c) => activeRe.test(c)).length === 1, JSON.stringify(cardStates));
 
@@ -381,15 +421,16 @@ try {
   check('bypass-toggle', by1.on === true && by1.label === 'ORIGINAL CAM' && by1.cls && by2.on === false && by2.label === 'TRANSFORMED', `click → "${by1.label}", key B → "${by2.label}"`);
 
   // Replay transformation with T key and wait for it to finish.
+  await armTransformOverlayRecorder(page);
   await page.keyboard.press('t');
-  await page.waitForFunction(() => window.__mvx.engine.getTransformInfo()?.active === true, null, { timeout: 3000 });
-  const tfDur = await page.evaluate(() => window.__mvx.engine.getTransformInfo().durationMs);
-  await page.waitForTimeout(220);
-  const tfOn = await page.evaluate(() => ({ on: document.querySelector('#ov-transform').classList.contains('on'), name: document.querySelector('#tf-name').textContent, fill: document.querySelector('#tf-fill').style.width }));
-  await page.waitForFunction(() => window.__mvx.engine.getTransformInfo()?.active === false, null, { timeout: tfDur + 4000 });
-  await page.waitForFunction(() => document.querySelector('#ov-transform').classList.contains('on') === false, null, { timeout: 4000 }).catch(() => {});
+  await page.waitForFunction(() => window.__mvx.engine.getTransformInfo()?.active === true, null, { timeout: 3000, polling: 50 });
+  const tfInfo = await page.evaluate(() => window.__mvx.engine.getTransformInfo());
+  const tfDur = tfInfo.durationMs;
+  const tfOn = await waitForTransformOverlay(page, tfInfo.name);
+  await page.waitForFunction(() => window.__mvx.engine.getTransformInfo()?.active === false, null, { timeout: tfDur + 4000, polling: 100 });
+  await page.waitForFunction(() => document.querySelector('#ov-transform').classList.contains('on') === false, null, { timeout: 4000, polling: 100 }).catch(() => {});
   const tfOff = await page.evaluate(() => ({ on: document.querySelector('#ov-transform').classList.contains('on'), infoActive: window.__mvx.engine.getTransformInfo()?.active, cls: document.querySelector('.mode-tab.active').dataset.mode }));
-  check('transform-replay-key-T', tfOn.on && tfOff.on === false && tfOff.infoActive === false, `overlay on at ${tfOn.fill} → cleared after ${tfDur} ms`);
+  check('transform-replay-key-T', tfOn.on && tfOn.name === tfInfo.name && tfOff.on === false && tfOff.infoActive === false, `overlay "${tfOn.name}" shown at ${tfOn.fill} progress → cleared after ${tfDur} ms`);
 
   /* ───────────────────────────── 4. FX pane & settings persistence ───────────────────────────── */
 
@@ -431,8 +472,16 @@ try {
   check('battle-preset', presetState.a === 'goku' && presetState.b === 'superman' && presetState.selA === 'goku' && presetState.selB === 'superman', `preset "Goku vs Superman" → A=${presetState.selA}, B=${presetState.selB}`);
 
   await page.locator('#btn-clash').click();
-  await page.waitForFunction(() => window.__mvx.engine.getClashInfo().active === true, null, { timeout: 2000 });
-  const clash1 = await page.evaluate(() => window.__mvx.engine.getClashInfo());
+  // Snapshot the clash in the same page turn that observes it active (no polling round-trip race).
+  const clash1 = await page.evaluate(async () => {
+    const deadline = performance.now() + 2500;
+    let info = window.__mvx.engine.getClashInfo();
+    while (!info.active && performance.now() < deadline) {
+      await new Promise((r) => setTimeout(r, 25));
+      info = window.__mvx.engine.getClashInfo();
+    }
+    return info;
+  });
   await page.waitForTimeout(450);
   await page.screenshot({ path: join(outDir, '02-battle.png') });
   screenshots.push('02-battle.png');

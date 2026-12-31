@@ -44,7 +44,7 @@ MediaPipe WASM runtime, models, icons and pages.
 - Chrome asks for **camera and microphone permission** for the extension origin — click **Allow**.
 - The very first boot downloads nothing, but it does compile/initialise the MediaPipe WASM graph
   and four models from disk. On a typical laptop this takes ~3–25 seconds (on the 2-core test
-  machine it was 15–27 s across runs, with the page main thread blocked for most of it). It is
+  machine it was 14–27 s across runs, with the page main thread blocked for most of it). It is
   cached by the browser after the first load; the top bar tracker chips turn green as each model
   becomes ready.
 - If the camera is missing or denied, the Studio shows `DEMO FEED` and keeps working.
@@ -146,7 +146,7 @@ Full details, protocol and limitations are in [MEET.md](MEET.md).
 | Low FPS (e.g. 5–15 fps) | Expected on weak CPUs without GPU delegate. Pick **Perf** in FX & Camera (854×480 + staggered heavy tracking), or reduce trackers: turn off *Background segmentation* or *Face, hand & pose tracking* |
 | Gesture doesn't fire | Hold the sign ~0.2 s; check the Gestures tab highlights the sign you intend. Some abilities need a zone (raised / near face / chest). If the card shows a recharge ring it is on cooldown |
 | Meet still shows raw camera | Make sure the Meet switch is ON (`MEET: LIVE` in Studio, `ON — live as …` in popup) and the tab was loaded/reloaded after the extension was installed or rebuilt. Open the Studio → Meet tab to see the bridge status line (`enabled / character / quality`) |
-| Meet tile is black | Wait a few seconds after joining (the hidden engine loads four models before its first processed frame; 11–22 s cold in our runs on the test laptop, and raw frames keep flowing meanwhile). Reload the Meet tab if the extension was rebuilt |
+| Meet tile is black | Wait a few seconds after joining (the hidden engine loads four models before its first processed frame; 10–22 s cold in our runs on the test laptop, and raw frames keep flowing meanwhile). Reload the Meet tab if the extension was rebuilt |
 | Meeting audio missing | The bridge only replaces the video track; if audio is missing check Meet's own microphone permission and device selection |
 | Extension fails to load | Ensure the folder you selected contains `manifest.json` at its root. If you edited code, run `npm run build` first or unzip `multiverse-x-extension.zip` again |
 | Popup/Studio out of sync | They share `chrome.storage.local`; changes propagate via `chrome.storage.onChanged`. If a tab was restored from a crash reload it |

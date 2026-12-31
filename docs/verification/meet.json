@@ -1,8 +1,8 @@
 {
   "kind": "meet-protocol-harness",
-  "startedAt": "2026-12-31T08:43:40.773Z",
-  "finishedAt": "2026-12-31T08:44:05.927Z",
-  "durationMs": 25154,
+  "startedAt": "2026-12-31T09:07:04.379Z",
+  "finishedAt": "2026-12-31T09:07:27.666Z",
+  "durationMs": 23287,
   "environment": {
     "chrome": "159.0.8154.6",
     "headless": true,
@@ -45,52 +45,52 @@
     {
       "name": "camera-engine-boot",
       "pass": true,
-      "detail": "engine initialised in 642 ms (iframe boot; MediaPipe keeps loading in the background) · config enabled=false"
+      "detail": "engine initialised in 411 ms (iframe boot; MediaPipe keeps loading in the background) · config enabled=false"
     },
     {
       "name": "getumedia-returns-track",
       "pass": true,
-      "detail": "video track \"A5jVECBE4DeLQeNakcAY2UDTfqk0P7M9eONXHosyq/Uh74Wz5L21+mpEXPcArP5lXAHDqZ9+l2qH7M4MrxO+xg==\" 1280×720 (live) · audio track \"Fake Default Audio Input\" (live), stream has 2 tracks"
+      "detail": "video track \"CHVw3cg+XxG2ZMb5K6bLiC1e32ZH7S/V/mFbhE7dHkuJ93tmFpg2nVnNx0JuFMn6ch80YbURs/j2A1VaoKRL3w==\" 1280×720 (live) · audio track \"Fake Default Audio Input\" (live), stream has 2 tracks"
     },
     {
       "name": "phase-a-raw-frames",
       "pass": true,
-      "detail": "preview 1280×720 · mean RGB [5.9,146.4,2.3] · 4/4 distinct frames · self-diff 0.5"
+      "detail": "preview 1280×720 · mean RGB [5.4,145.4,2.1] · 4/4 distinct frames · self-diff 0.25"
     },
     {
       "name": "phase-b-processed-frames",
       "pass": true,
-      "detail": "camera iframe processed 4 frames in 10730 ms · parent preview distinct frames 8/8 · mean RGB [75.8,42.6,37.5] · grid diff vs raw 32.25 (max channel shift 103.8)"
+      "detail": "camera iframe processed 5 frames in 9951 ms · parent preview distinct frames 8/8 · mean RGB [75.2,42,36.9] · grid diff vs raw 32.9 (max channel shift 103.4)"
     },
     {
       "name": "engine-inside-iframe",
       "pass": true,
-      "detail": "character=iron-man:ironman:#e62429#ffc53d#8ff4ff · frames=25 · quality=balanced 960×540 · trackers face/hands/pose/seg=ready/ready/ready/ready (CPU)"
+      "detail": "character=iron-man:ironman:#e62429#ffc53d#8ff4ff · frames=28 · quality=balanced 960×540 · trackers face/hands/pose/seg=ready/ready/ready/ready (CPU)"
     },
     {
       "name": "meet-stream-matches-engine",
       "pass": true,
-      "detail": "engine canvas 960×540 mean RGB [75.2,41.8,36.8] vs Meet stream preview [75.5,42.1,37.1] → grid diff 0.47 (threshold < 14, accounts for encoding + one frame of lag)"
+      "detail": "engine canvas 960×540 mean RGB [76.1,43,37.9] vs Meet stream preview [75.5,42.3,37.2] → grid diff 0.81 (threshold < 14, accounts for encoding + one frame of lag)"
     },
     {
       "name": "live-legend-switch",
       "pass": true,
-      "detail": "storage config → iframe character goku (+4 processed frames in 200 ms)"
+      "detail": "storage config → iframe character goku (+4 processed frames in 205 ms)"
     },
     {
       "name": "phase-c-toggle-off-restores-raw",
       "pass": true,
-      "detail": "toggle relayed in 634 ms · engine processed 0 more frame(s) after toggle · preview mean RGB [6.5,147.2,2.4] · grid diff vs raw 0.84 · vs processed 31.77 · distinct frames 6/6"
+      "detail": "toggle relayed in 518 ms · engine processed 0 more frame(s) after toggle · preview mean RGB [5.6,145.5,2.2] · grid diff vs raw 1.17 · vs processed 32.68 · distinct frames 6/6"
     },
     {
       "name": "audio-track-preserved",
       "pass": true,
-      "detail": "audio track id unchanged (2c1cad61…), live=true, muted=false, label \"Fake Default Audio Input\""
+      "detail": "audio track id unchanged (0c0e4e6f…), live=true, muted=false, label \"Fake Default Audio Input\""
     },
     {
       "name": "video-track-stable",
       "pass": true,
-      "detail": "same canvas-captured video track \"A5jVECBE4DeLQeNakcAY2UDTfqk0P7M9eONXHosyq/Uh74Wz5L21+mpEXPcArP5lXAHDqZ9+l2qH7M4MrxO+xg==\" still live after 2 toggles"
+      "detail": "same canvas-captured video track \"CHVw3cg+XxG2ZMb5K6bLiC1e32ZH7S/V/mFbhE7dHkuJ93tmFpg2nVnNx0JuFMn6ch80YbURs/j2A1VaoKRL3w==\" still live after 2 toggles"
     },
     {
       "name": "no-runtime-errors",
@@ -99,19 +99,19 @@
     }
   ],
   "timings": {
-    "iframeReadyMs": 642,
-    "firstProcessedMs": 10730,
-    "toggleOffRelayMs": 634,
-    "totalMs": 25154
+    "iframeReadyMs": 411,
+    "firstProcessedMs": 9951,
+    "toggleOffRelayMs": 518,
+    "totalMs": 23287
   },
   "phases": {
     "raw": {
       "rgb": [
-        5.9,
-        146.4,
-        2.3
+        5.4,
+        145.4,
+        2.1
       ],
-      "selfDiff": 0.5,
+      "selfDiff": 0.25,
       "distinct": 4,
       "samples": 4,
       "resolution": [
@@ -121,11 +121,11 @@
     },
     "processed": {
       "rgb": [
-        75.8,
-        42.6,
-        37.5
+        75.2,
+        42,
+        36.9
       ],
-      "diffVsRaw": 32.25,
+      "diffVsRaw": 32.9,
       "distinct": 8,
       "samples": 8,
       "engineCanvas": [
@@ -133,22 +133,22 @@
         540
       ],
       "engineRgb": [
-        75.2,
-        41.8,
-        36.8
+        76.1,
+        43,
+        37.9
       ],
-      "engineVsMeetGridDiff": 0.47,
-      "processedFrames": 4,
-      "framesSeen": 4
+      "engineVsMeetGridDiff": 0.81,
+      "processedFrames": 5,
+      "framesSeen": 5
     },
     "disabledAgain": {
       "rgb": [
-        6.5,
-        147.2,
-        2.4
+        5.6,
+        145.5,
+        2.2
       ],
-      "diffVsRaw": 0.84,
-      "diffVsProcessed": 31.77,
+      "diffVsRaw": 1.17,
+      "diffVsProcessed": 32.68,
       "distinct": 6,
       "engineProcessedAfterToggle": 0
     }
@@ -156,12 +156,12 @@
   "cameraIframe": {
     "stats": {
       "initialised": true,
-      "frames": 25,
-      "processed": 25,
+      "frames": 28,
+      "processed": 28,
       "character": "iron-man:ironman:#e62429#ffc53d#8ff4ff",
       "enabled": true,
       "quality": "balanced",
-      "fps": 5.4,
+      "fps": 6,
       "tracking": {
         "face": false,
         "hands": 0,
@@ -172,8 +172,8 @@
     },
     "engine": {
       "running": true,
-      "frames": 25,
-      "fps": 5.4,
+      "frames": 28,
+      "fps": 6,
       "quality": "balanced",
       "w": 960,
       "h": 540,
@@ -197,24 +197,24 @@
     "diagnostics": {
       "errors": "",
       "trackerErrors": [],
-      "frames": 42,
-      "processed": 42,
-      "engineFrames": 42
+      "frames": 45,
+      "processed": 45,
+      "engineFrames": 45
     }
   },
   "trackInfo": {
     "videoTracks": 1,
     "audioTracks": 1,
     "video": {
-      "id": "4fc0ed0e-d047-426c-8d86-970cafb84db2",
-      "label": "A5jVECBE4DeLQeNakcAY2UDTfqk0P7M9eONXHosyq/Uh74Wz5L21+mpEXPcArP5lXAHDqZ9+l2qH7M4MrxO+xg==",
+      "id": "5dbade96-cd95-4e21-8e24-d2cc72548a43",
+      "label": "CHVw3cg+XxG2ZMb5K6bLiC1e32ZH7S/V/mFbhE7dHkuJ93tmFpg2nVnNx0JuFMn6ch80YbURs/j2A1VaoKRL3w==",
       "kind": "video",
       "readyState": "live",
       "muted": false,
       "enabled": true,
       "settings": {
         "aspectRatio": 1.7777777777777777,
-        "deviceId": "A5jVECBE4DeLQeNakcAY2UDTfqk0P7M9eONXHosyq/Uh74Wz5L21+mpEXPcArP5lXAHDqZ9+l2qH7M4MrxO+xg==",
+        "deviceId": "CHVw3cg+XxG2ZMb5K6bLiC1e32ZH7S/V/mFbhE7dHkuJ93tmFpg2nVnNx0JuFMn6ch80YbURs/j2A1VaoKRL3w==",
         "frameRate": 30,
         "height": 720,
         "resizeMode": "none",
@@ -223,7 +223,7 @@
       "contentHint": "motion"
     },
     "audio": {
-      "id": "2c1cad61-21c5-4ae3-940b-4e017428b0ce",
+      "id": "0c0e4e6f-b6e1-42f9-87df-009cf1b38f90",
       "label": "Fake Default Audio Input",
       "kind": "audio",
       "readyState": "live",
@@ -234,7 +234,7 @@
         "channelCount": 1,
         "deviceId": "default",
         "echoCancellation": true,
-        "groupId": "e33c4e2f82cbe12f2d8e5ccbf2d3a11c1d0a0d582487d04e6b5270d19255d7ba",
+        "groupId": "1d5aefd97312a6484c63708744bca326c64af1023513c260a40fe178ba23f49d",
         "latency": 0.01,
         "noiseSuppression": true,
         "sampleRate": 48000,
@@ -246,14 +246,14 @@
   "trackInfoAfter": {
     "tracks": 2,
     "video": {
-      "id": "4fc0ed0e-d047-426c-8d86-970cafb84db2",
+      "id": "5dbade96-cd95-4e21-8e24-d2cc72548a43",
       "readyState": "live",
       "muted": false,
       "enabled": true,
-      "label": "A5jVECBE4DeLQeNakcAY2UDTfqk0P7M9eONXHosyq/Uh74Wz5L21+mpEXPcArP5lXAHDqZ9+l2qH7M4MrxO+xg=="
+      "label": "CHVw3cg+XxG2ZMb5K6bLiC1e32ZH7S/V/mFbhE7dHkuJ93tmFpg2nVnNx0JuFMn6ch80YbURs/j2A1VaoKRL3w=="
     },
     "audio": {
-      "id": "2c1cad61-21c5-4ae3-940b-4e017428b0ce",
+      "id": "0c0e4e6f-b6e1-42f9-87df-009cf1b38f90",
       "readyState": "live",
       "muted": false,
       "enabled": true,
@@ -263,7 +263,7 @@
         "channelCount": 1,
         "deviceId": "default",
         "echoCancellation": true,
-        "groupId": "e33c4e2f82cbe12f2d8e5ccbf2d3a11c1d0a0d582487d04e6b5270d19255d7ba",
+        "groupId": "1d5aefd97312a6484c63708744bca326c64af1023513c260a40fe178ba23f49d",
         "latency": 0.01,
         "noiseSuppression": true,
         "sampleRate": 48000,

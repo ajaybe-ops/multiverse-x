@@ -106,7 +106,7 @@ The Studio falls back to an animated **Demo Feed**.
    folder.
 4. Pin MULTIVERSE X from the puzzle-piece menu, click its icon, press **Open the Studio**, allow
    camera/microphone access.
-5. Wait for the four tracker chips to turn ready (first cold boot was 15.1 s in the latest run on
+5. Wait for the four tracker chips to turn ready (first cold boot was 14.0 s in the latest run on
    the test laptop; models load from disk, nothing is downloaded), pick a legend, and cast with
    `1` `2` `3` or your hands.
 
@@ -159,8 +159,8 @@ analysis is in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 |-------|------|---------------|----------|
 | Type check | `tsc --noEmit` (`src/` + `tests/`, strict) | clean | CI |
 | Unit logic | Vitest | **71 / 71 passed** in 5 files (gestures, gesture controller, roster integrity, Forge builder, storage, FX helpers) | `npm test` |
-| Extension UI (real Chromium, unpacked `dist/`) | `scripts/verify-extension.mjs` | **43 / 43 passed**, 0 runtime errors, 94.6 s | [studio.json](docs/verification/studio.json), [benchmark-studio.json](docs/verification/benchmark-studio.json), screenshots `01`–`05` |
-| Google Meet camera path (real content scripts at a `https://meet.google.com/…` harness) | `scripts/verify-meet.mjs` | **16 / 16 passed**, 0 runtime errors, 25.2 s | [meet.json](docs/verification/meet.json), `06-meet-harness.png` |
+| Extension UI (real Chromium, unpacked `dist/`) | `scripts/verify-extension.mjs` | **43 / 43 passed**, 0 runtime errors, 85.6 s | [studio.json](docs/verification/studio.json), [benchmark-studio.json](docs/verification/benchmark-studio.json), screenshots `01`–`05` |
+| Google Meet camera path (real content scripts at a `https://meet.google.com/…` harness) | `scripts/verify-meet.mjs` | **16 / 16 passed**, 0 runtime errors, 23.3 s | [meet.json](docs/verification/meet.json), `06-meet-harness.png` |
 | Package | `scripts/package.mjs` | 25 files, manifest at root, archive re-opened and verified, 17.74 MiB | [package.json](docs/verification/package.json) |
 
 **Reference environment:** Chrome/Chromium 159 headless on Windows 11 (`win32 10.0.26200`), Intel
@@ -171,13 +171,13 @@ microphone devices, MediaPipe **CPU delegate**, Node v26.13.0.
 
 | Metric | Value |
 |--------|-------|
-| Cold boot to all 4 MediaPipe models ready | 15.1 s (11.0 s to Studio API) |
-| Studio steady state (auto → `performance` 854×480, heavy tracking) | **12.7 / 17.0 / 21.7 fps** min/median/max |
-| WebGL render + FX per frame | 1.0 ms median (0.9–1.6 ms) |
-| Tracking per frame (MediaPipe, CPU) | 52.6 ms median (37.9–73.8 ms) |
-| Meet: hidden engine ready / first processed frame / toggle-off relay | 642 ms / 10.7 s / 634 ms |
-| Meet: engine canvas vs Meet stream grid difference | 0.47 (0–255 scale; threshold < 14) |
-| Meet: raw vs transformed grid difference | 32.25 (threshold > 8) |
+| Cold boot to all 4 MediaPipe models ready | 14.0 s (11.0 s to Studio API) |
+| Studio steady state (auto → `performance` 854×480, heavy tracking) | **17.0 / 18.6 / 22.6 fps** min/median/max |
+| WebGL render + FX per frame | 1.4 ms median (1.1–2.7 ms) |
+| Tracking per frame (MediaPipe, CPU) | 44.3 ms median (35.4–52.8 ms) |
+| Meet: hidden engine ready / first processed frame / toggle-off relay | 411 ms / 10.0 s / 518 ms |
+| Meet: engine canvas vs Meet stream grid difference | 0.81 (0–255 scale; threshold < 14) |
+| Meet: raw vs transformed grid difference | 32.9 (threshold > 8) |
 
 CI runs typecheck, unit tests and the build on Ubuntu, then the full Chrome E2E suite on Windows.
 Tag pushes (`v*`) trigger a release workflow that rebuilds, re-verifies the archive and publishes
@@ -198,7 +198,7 @@ the ZIP with `SHA256SUMS.txt`. See [`.github/workflows/`](.github/workflows/).
 - **No physical second camera** was available; the "only one camera detected" fallback for Fighter
   B and the 2nd Camera button is what was verified.
 - **Performance on the test laptop is CPU-bound** (headless runs force the MediaPipe CPU delegate):
-  expect low-to-mid double-digit FPS in the Studio on this class of hardware (5–22 fps observed
+  expect low-to-mid double-digit FPS in the Studio on this class of hardware (5–23 fps observed
   across runs), and higher with a real camera + GPU delegate in a visible Chrome window. GPU-delegate
   speed, memory use and long soak sessions were not measured.
 - **No real webcam or microphone** was used in automated runs; audio passthrough was verified on

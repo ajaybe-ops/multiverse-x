@@ -15,13 +15,13 @@ measured, it is listed under [Limitations](#7-limitations-and-what-was-not-measu
 | WebGL | ANGLE, Intel UHD Graphics (0x00009B41) D3D11 `vs_5_0 ps_5_0` |
 | Camera / mic | Chromium **fake capture device** (`--use-fake-device-for-media-stream`, `--use-fake-ui-for-media-stream`) |
 | MediaPipe delegate | **CPU** (automated runs default to CPU because `navigator.webdriver` is true) |
-| Node / tooling | Node v26.13.0, Playwright `chromium-*` (headless shell), Vite 8, Vitest 5, TypeScript 7, esbuild 0.28 |
+| Node / tooling | Node v26.13.0, Playwright Chromium (headless shell), Vite 8, Vitest 5, TypeScript 7, esbuild 0.28 |
 | Extension under test | unpacked `dist/`, id `mgplpmhgfggalpfcodadhadiflagbchc`, MV3 |
 
 The machine is a low-power dual-core (4-thread) laptop, and headless Chromium forces the MediaPipe
 CPU delegate, so the frame rates below are a **worst-case CPU baseline**, not a typical desktop GPU
-result. Cold boot and steady-state timings also vary noticeably between runs on this shared
-machine (see [§6 Run-to-run variance](#6-run-to-run-variance)).
+result. Cold boot and steady-state timings also vary noticeably between runs on this shared machine
+(see [§6 Run-to-run variance](#6-run-to-run-variance)).
 
 Reproduce with:
 
@@ -44,8 +44,8 @@ enabled. Seven samples were taken about one second apart after the models were r
 
 | Metric | Value |
 |--------|-------|
-| `apiExposedMs` (Studio JS API reachable) | **11,049 ms** |
-| `coldBootMs` (all 4 MediaPipe models ready) | **15,113 ms** (check detail: 15.1 s) |
+| `apiExposedMs` (Studio JS API reachable) | **10,972 ms** |
+| `coldBootMs` (all 4 MediaPipe models ready) | **13,956 ms** (check detail: 14 s) |
 | Models initialised | face, hands, pose, segmentation — all `ready` |
 | Delegate | CPU |
 
@@ -60,20 +60,20 @@ The samples below are from that settled state.
 
 | Sample | `t` (ms) | FPS | `renderMs` | `trackingMs` | `processMs` | Frames | Dropped |
 |-------:|---------:|----:|-----------:|-------------:|------------:|-------:|--------:|
-| 1 | 23,393 | 15.2 | 1.0 | 60.6 | 61.7 | 149 | 75 |
-| 2 | 24,569 | 17.0 | 0.9 | 52.6 | 53.5 | 168 | 84 |
-| 3 | 25,589 | 19.0 | 1.1 | 43.3 | 44.4 | 188 | 91 |
-| 4 | 26,652 | 21.7 | 0.9 | 37.9 | 38.8 | 208 | 97 |
-| 5 | 27,702 | 20.2 | 1.3 | 38.9 | 40.2 | 230 | 106 |
-| 6 | 28,810 | 12.7 | 1.0 | 73.8 | 74.8 | 245 | 118 |
-| 7 | 29,961 | 13.9 | 1.6 | 63.7 | 65.4 | 262 | 127 |
+| 1 | 22,591 | 18.6 | 1.5 | 44.3 | 45.8 | 173 | 61 |
+| 2 | 23,660 | 20.8 | 1.2 | 40.3 | 41.5 | 192 | 69 |
+| 3 | 24,684 | 22.6 | 1.7 | 36.2 | 38.0 | 213 | 74 |
+| 4 | 25,700 | 21.9 | 1.4 | 35.4 | 36.8 | 235 | 81 |
+| 5 | 26,718 | 17.0 | 1.2 | 49.1 | 50.4 | 252 | 90 |
+| 6 | 27,786 | 17.1 | 2.7 | 52.8 | 55.5 | 272 | 96 |
+| 7 | 28,900 | 17.5 | 1.1 | 51.2 | 52.3 | 293 | 105 |
 
 | Metric | Min | Median | Max |
 |--------|----:|-------:|----:|
-| FPS | 12.7 | **17.0** | 21.7 |
-| `renderMs` (WebGL compositor + Three.js FX + present) | 0.9 | **1.0** | 1.6 |
-| `trackingMs` per frame | 37.9 | **52.6** | 73.8 |
-| `processMs` per frame | 38.8 | **53.5** | 74.8 |
+| FPS | 17.0 | **18.6** | 22.6 |
+| `renderMs` (WebGL compositor + Three.js FX + present) | 1.1 | **1.4** | 2.7 |
+| `trackingMs` per frame | 35.4 | **44.3** | 52.8 |
+| `processMs` per frame | 36.8 | **45.8** | 55.5 |
 | Resolution / quality / heavy tracking | 854×480, `performance`, `heavyTracking: true` | | |
 | Delegate | CPU | | |
 
@@ -84,18 +84,18 @@ not a separate capture-drop queue.
 **Reading the numbers:**
 
 - Almost all of `processMs` is MediaPipe inference (`trackingMs`); the WebGL render + FX pass
-  itself is ~1 ms. On a CPU-only dual-core this makes tracking the bottleneck.
-- With ~40–75 ms of tracking per processed frame, the observed 12.7–21.7 fps is consistent with
+  itself is ~1–3 ms. On a CPU-only dual-core this makes tracking the bottleneck.
+- With ~35–53 ms of tracking per processed frame, the observed 17.0–22.6 fps is consistent with
   real-time CPU inference over four models in staggered heavy mode. The spread between the best
-  sample (21.7 fps, tracking 37.9 ms) and the worst (12.7 fps, tracking 73.8 ms) is machine load,
+  sample (22.6 fps, tracking 36.2 ms) and the worst (17.0 fps, tracking 49.1 ms) is machine load,
   not a change in quality state.
-- The Studio's FPS ticker showed a median of **17.0 fps at 854×480 (`performance`)**, matching the
+- The Studio's FPS ticker showed a median of **18.6 fps at 854×480 (`performance`)**, matching the
   benchmark (`ticker-truthful-fps` check).
 - For comparison, earlier runs on the same laptop under different background load measured medians
-  of **13.7 fps** (range 11.7–15.8, tracking 68.8 ms) and **5.4–7.3 fps** (tracking 132–184 ms),
-  with cold boots between 16.6 s and 26.9 s. Auto quality always ended in the same `performance`
-  854×480 state. Treat the final-run numbers as the reference, and expect variance in both
-  directions on this hardware.
+  of **17.0 fps** (range 12.7–21.7, tracking 52.6 ms), **13.7 fps** (range 11.7–15.8, tracking
+  68.8 ms) and **5.4–7.3 fps** (tracking 132–184 ms), with cold boots between 15.1 s and 26.9 s.
+  Auto quality always ended in the same `performance` 854×480 state. Treat the latest-run numbers
+  as the reference, and expect variance in both directions on this hardware.
 
 ## 3. Google Meet harness
 
@@ -110,30 +110,30 @@ samples 64×36 RGB grids of the returned stream. See [MEET.md](MEET.md) for the 
 
 | Timing | Value |
 |--------|-------|
-| Total harness run (`durationMs`) | **25,154 ms** |
-| Hidden camera engine initialised (`iframeReadyMs`) | **642 ms** after navigation |
-| First processed frames in the Meet tile (`firstProcessedMs`) | **10,730 ms** after enabling (cold MediaPipe model load on the CPU delegate) |
-| Toggle OFF relayed to the page (`toggleOffRelayMs`) | **634 ms** (raw camera visible again) |
-| Live legend switch (Iron Man → Goku) | **200 ms** for +4 processed frames |
-| Meet iframe engine (balanced 960×540) | 25 frames, 25 processed, **5.4 fps**, all 4 trackers ready (CPU) |
-| Camera iframe diagnostics at report time | 42 frames / 42 processed / 42 engine frames |
+| Total harness run (`durationMs`) | **23,287 ms** |
+| Hidden camera engine initialised (`iframeReadyMs`) | **411 ms** after navigation |
+| First processed frames in the Meet tile (`firstProcessedMs`) | **9,951 ms** (10.0 s) after enabling (cold MediaPipe model load on the CPU delegate) |
+| Toggle OFF relayed to the page (`toggleOffRelayMs`) | **518 ms** (raw camera visible again) |
+| Live legend switch (Iron Man → Goku) | **205 ms** for +4 processed frames |
+| Meet iframe engine (balanced 960×540) | 28 frames, 28 processed, **6.0 fps**, all 4 trackers ready (CPU) |
+| Camera iframe diagnostics at report time | 45 frames / 45 processed / 45 engine frames |
 
 ### Frame signatures (mean RGB of the sampled 64×36 grid, 0–255)
 
 | Phase | Mean RGB | Distinct frames | Grid diff vs raw | Notes |
 |-------|----------|-----------------|------------------|-------|
-| A — bridge OFF (raw) | `[5.9, 146.4, 2.3]` | 4 / 4 | — | self-diff 0.5; Chromium fake-camera test pattern |
-| B — bridge ON (Iron Man) | `[75.8, 42.6, 37.5]` | 8 / 8 | **32.25** (max channel shift 103.8) | meets threshold `> 8`; engine canvas `[75.2, 41.8, 36.8]` |
-| Engine canvas vs Meet stream | `[75.2, 41.8, 36.8]` vs `[75.5, 42.1, 37.1]` | — | **0.47** | threshold `< 14` (allows encoding + one frame of lag) |
-| C — toggle OFF (raw again) | `[6.5, 147.2, 2.4]` | 6 / 6 | **0.84** vs raw, **31.77** vs processed | engine processed 0 further frames after the toggle |
+| A — bridge OFF (raw) | `[5.4, 145.4, 2.1]` | 4 / 4 | — | self-diff 0.25; Chromium fake-camera test pattern |
+| B — bridge ON (Iron Man) | `[75.2, 42, 36.9]` | 8 / 8 | **32.9** (max channel shift 103.4) | meets threshold `> 8`; engine canvas `[76.1, 43, 37.9]` |
+| Engine canvas vs Meet stream | `[76.1, 43, 37.9]` vs `[75.5, 42.3, 37.2]` | — | **0.81** | threshold `< 14` (allows encoding + one frame of lag) |
+| C — toggle OFF (raw again) | `[5.6, 145.5, 2.2]` | 6 / 6 | **1.17** vs raw, **32.68** vs processed | engine processed 0 further frames after the toggle |
 
 ### Tracks and errors
 
 | Check | Result |
 |-------|--------|
 | Stream tracks | 1 video + 1 audio, 2 total |
-| Video track | canvas-captured 1280×720, `frameRate: 30`, `contentHint: "motion"`, `readyState: live`; same track id `4fc0ed0e…` still live after 2 toggles |
-| Audio track | original `"Fake Default Audio Input"`, id `2c1cad61…` unchanged after 2 toggles, `live`, `muted: false`, `enabled: true` |
+| Video track | canvas-captured 1280×720, `frameRate: 30`, `contentHint: "motion"`, `readyState: live`; same track id `5dbade96…` still live after 2 toggles |
+| Audio track | original `"Fake Default Audio Input"`, id `0c0e4e6f…` unchanged after 2 toggles, `live`, `muted: false`, `enabled: true` |
 | Trackers inside the Meet iframe | face / hands / pose / segmentation `ready` (CPU); raw detections on fake camera: only segmentation true, face/pose false, 0 hands |
 | Runtime errors | 0 page errors, 0 console errors, 0 engine/tracker errors; 4 benign `"INFO: Created TensorFlow Lite XNNPACK delegate for CPU."` console notices filtered |
 | Hook log errors | none |
@@ -144,8 +144,8 @@ samples 64×36 RGB grids of the returned stream. See [MEET.md](MEET.md) for the 
 |-------|---------|--------|--------|
 | Type check | `npm run typecheck` | clean (`tsc --noEmit`, `src/` + `tests/`) | console |
 | Unit tests | `npm test` | **71 / 71** in 5 files | console |
-| Studio + popup E2E | `npm run verify:studio` | **43 / 43** in **94.6 s**, 0 runtime errors | `studio.json` |
-| Meet harness | `npm run verify:meet` | **16 / 16** in **25.2 s**, 0 runtime errors | `meet.json` |
+| Studio + popup E2E | `npm run verify:studio` | **43 / 43** in **85.6 s**, 0 runtime errors | `studio.json` |
+| Meet harness | `npm run verify:meet` | **16 / 16** in **23.3 s**, 0 runtime errors | `meet.json` |
 | Package | `npm run package` | 25 files, manifest at root, archive re-opened & verified | `package.json` |
 
 **Unit tests (71):** `gestures.test.ts` 32 (12 signs + `none` negatives, zones, two-hand combos,
@@ -167,6 +167,10 @@ equip, custom legend in gallery, reopen saved, delete; popup loads 31 legends in
 Meet toggle writes storage; open Studio mirrors popup toggle; toggle-off sync; Studio Meet button;
 Gestures pane (12 codex items + 3 mapped abilities); zero runtime errors.
 
+The overlay and clash checks record ephemeral DOM state with a `MutationObserver` (or a snapshot
+taken in the same page turn that observes the state), so they cannot race a slow polling round-trip
+on software-rendered CI runners.
+
 **Meet harness (16 checks):** see [§3](#3-google-meet-harness) and [MEET.md](MEET.md).
 
 **Screenshots:** `01-studio.png`, `02-battle.png`, `03-forge.png`, `04-practice.png`,
@@ -187,7 +191,7 @@ Source: [`docs/verification/package.json`](verification/package.json). Built by
 | Manifest at ZIP root | yes (`manifest_version: 3`, version `1.0.0`) |
 | Required files present | yes (all manifest pages, scripts, icons, WASM and models) |
 | Entry names | relative, forward-slash separators (ZIP spec / portable across Windows, macOS, Linux); extraction round-trip compared against `dist/` byte-for-byte |
-| SHA-256 (this run) | `b28cb72194fecc3dd30436490071e3ffd78e507dedd97036819778902cf51918` |
+| SHA-256 (this run) | `acc2d0aabd840c39e33238e29be644dfa3652f384f0c14761728c31942e319e7` |
 
 > The ZIP is rebuilt when a release tag is pushed, so the **authoritative hash of a downloaded
 > release** is the one in that release's `SHA256SUMS.txt` (see [SECURITY.md](../SECURITY.md)).
@@ -208,17 +212,18 @@ Three.js), icons, pages and content scripts — is 1,113,800 bytes (1.06 MiB).
 
 ## 6. Run-to-run variance
 
-Numbers in this repo are recorded from fresh runs; the final run and earlier runs during
+Numbers in this repo are recorded from fresh runs; the latest run and earlier runs during
 development differed on this shared laptop:
 
 | Run | Cold boot (models ready) | Studio median FPS | Tracking median | Meet first processed frame | Meet toggle-off relay |
 |-----|--------------------------|-------------------|-----------------|----------------------------|------------------------|
-| Final (`npm run all`, this document) | 15.1 s | 17.0 fps @ 854×480 | 52.6 ms | 10.7 s | 634 ms |
-| Earlier runs during development | 16.6–26.9 s | 5.4–13.7 fps @ 854×480 | 68.8–184 ms | 12.7–21.8 s | 613–1282 ms |
+| Latest (`npm run all`, this document) | 14.0 s | 18.6 fps @ 854×480 | 44.3 ms | 10.0 s | 518 ms |
+| Earlier runs during development | 15.1–26.9 s | 5.4–17.0 fps @ 854×480 | 52.6–184 ms | 10.7–21.8 s | 613–1282 ms |
+| GitHub Actions `windows-latest` runner (software WebGL) | 5.9 s | 4.3 fps @ 854×480 | 42.2 ms | n/a | n/a |
 
 Every run ended in the same auto-quality state (`performance`, 854×480, heavy tracking, CPU
-delegate). Differences track machine load during the run, not code changes to the measured path.
-Re-run `npm run all` to regenerate the JSON reports on your own machine.
+delegate). Differences track machine load and GPU availability during the run, not code changes to
+the measured path. Re-run `npm run all` to regenerate the JSON reports on your own machine.
 
 ## 7. Limitations and what was not measured
 
@@ -241,16 +246,16 @@ Re-run `npm run all` to regenerate the JSON reports on your own machine.
   `https://meet.google.com/…` URL and exercises the extension side end-to-end, but not Google's
   production UI, camera negotiation, reconnect behaviour, or server path.
 - **Meet iframe throughput.** At 960×540 balanced on the CPU delegate the Meet iframe ran at
-  **5.4 fps** in the final run (4.6 fps and 2.9 fps in earlier runs) and needed 10.7 s from enabling
-  to its first processed frame (12.7 s and 21.8 s earlier) while four models loaded. Raw frames
-  keep flowing meanwhile and auto quality can step down, but this is not a 30 fps experience on
-  this class of hardware. No separate GPU-desktop measurement or memory-usage measurement was
-  recorded.
+  **6.0 fps** in the latest run (5.4 fps, 4.6 fps and 2.9 fps in earlier runs) and needed 10.0 s
+  from enabling to its first processed frame (10.7 s, 12.7 s and 21.8 s earlier) while four models
+  loaded. Raw frames keep flowing meanwhile and auto quality can step down, but this is not a
+  30 fps experience on this class of hardware. No separate GPU-desktop measurement or memory-usage
+  measurement was recorded.
 - **Second camera not tested.** The test machine exposes one camera; the verified Battle path is
   the single-camera fallback (Fighter 2 mirrors the feed) and the "only one camera detected" toast
   from the 2nd Camera button. A real two-camera battle was not exercised.
 - **No stress/soak test.** Sample windows are ~1 s long (7 samples) for the Studio and a single
-  ~25 s session for Meet; long-session memory growth, thermal throttling and multi-tab Meet
+  ~23 s session for Meet; long-session memory growth, thermal throttling and multi-tab Meet
   behaviour were not measured.
 - **No real webcam/microphone.** Audio passthrough was verified on Chromium's fake audio input,
   not on physical hardware or inside Google's audio pipeline.

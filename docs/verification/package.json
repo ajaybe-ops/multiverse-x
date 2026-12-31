@@ -1,9 +1,9 @@
 {
   "kind": "package",
-  "createdAt": "2026-12-31T08:57:03.984Z",
+  "createdAt": "2026-12-31T09:07:31.274Z",
   "archive": "multiverse-x-extension.zip",
   "bytes": 18598306,
-  "sha256": "b28cb72194fecc3dd30436490071e3ffd78e507dedd97036819778902cf51918",
+  "sha256": "acc2d0aabd840c39e33238e29be644dfa3652f384f0c14761728c31942e319e7",
   "fileCount": 25,
   "uncompressedBytes": 32857943,
   "manifestAtRoot": true,

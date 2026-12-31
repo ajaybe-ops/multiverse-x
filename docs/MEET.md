@@ -119,17 +119,17 @@ Final run (Chromium 159 headless, Windows, Intel i3-10110U, fake camera/micropho
 | Check | Result |
 |-------|--------|
 | Service worker + manifest content scripts | `meet-hook.js` injected in MAIN world (`window.__mvxHooked === true`), hidden iframe `chrome-extension://<id>/meet-camera.html` rendered at 2×2 px, `opacity 0.001`, `pointer-events: none` |
-| Hidden engine boots | initialised **642 ms** after navigation (MediaPipe models keep loading in the background) |
+| Hidden engine boots | initialised **411 ms** after navigation (MediaPipe models keep loading in the background) |
 | `getUserMedia` result | 1 live video track (1280×720 canvas capture, `contentHint: "motion"`) + 1 live audio track ("Fake Default Audio Input"), 2 tracks total |
-| Phase A — bridge OFF (raw) | preview 1280×720 live, mean RGB `[5.9, 146.4, 2.3]` (Chromium fake camera test pattern), 4/4 distinct sampled frames, self-diff 0.5 |
-| Phase B — bridge ON (Iron Man) | iframe processed its first 4 frames **10.7 s** after enabling (cold MediaPipe model load on CPU delegate); preview mean RGB `[75.8, 42.6, 37.5]`; **grid difference vs raw = 32.25** (0–255 scale, max channel shift 103.8); 8/8 distinct frames |
-| Meet stream matches the engine | engine canvas 960×540 mean RGB `[75.2, 41.8, 36.8]` vs Meet preview `[75.5, 42.1, 37.1]` → grid difference **0.47** |
-| Trackers in the Meet iframe | face / hands / pose / segmentation all `ready` (CPU delegate); 42 frames processed during the run; segmentation raw = true (fake camera has no face/hands) |
-| Live legend switch (Iron Man → Goku) | config → iframe character `goku`, +4 processed frames in **200 ms** |
-| Phase C — toggle OFF | config relayed in **634 ms**, engine processed **0** further frames, preview mean RGB `[6.5, 147.2, 2.4]`, grid difference vs raw **0.84**, vs processed **31.77**, 6/6 distinct frames |
+| Phase A — bridge OFF (raw) | preview 1280×720 live, mean RGB `[5.4, 145.4, 2.1]` (Chromium fake camera test pattern), 4/4 distinct sampled frames, self-diff 0.25 |
+| Phase B — bridge ON (Iron Man) | iframe processed its first 5 frames **10.0 s** after enabling (cold MediaPipe model load on CPU delegate); preview mean RGB `[75.2, 42, 36.9]`; **grid difference vs raw = 32.9** (0–255 scale, max channel shift 103.4); 8/8 distinct frames |
+| Meet stream matches the engine | engine canvas 960×540 mean RGB `[76.1, 43, 37.9]` vs Meet preview `[75.5, 42.3, 37.2]` → grid difference **0.81** |
+| Trackers in the Meet iframe | face / hands / pose / segmentation all `ready` (CPU delegate); 45 frames processed during the run; segmentation raw = true (fake camera has no face/hands) |
+| Live legend switch (Iron Man → Goku) | config → iframe character `goku`, +4 processed frames in **205 ms** |
+| Phase C — toggle OFF | config relayed in **518 ms**, engine processed **0** further frames, preview mean RGB `[5.6, 145.5, 2.2]`, grid difference vs raw **1.17**, vs processed **32.68**, 6/6 distinct frames |
 | Audio passthrough | audio track id unchanged after 2 toggles, `readyState: live`, `muted: false`, `enabled: true` |
-| Video track stability | same canvas-captured video track (`4fc0ed0e…`) still live after 2 toggles |
-| Total harness run | 25.2 s (navigation → checks → report) |
+| Video track stability | same canvas-captured video track (`5dbade96…`) still live after 2 toggles |
+| Total harness run | 23.3 s (navigation → checks → report) |
 | Runtime errors | 0 page errors, 0 console errors (4 benign MediaPipe "Created TensorFlow Lite XNNPACK delegate" info lines), 0 engine/tracker errors |
 
 Full evidence: [`docs/verification/meet.json`](verification/meet.json), screenshot
@@ -144,10 +144,10 @@ Full evidence: [`docs/verification/meet.json`](verification/meet.json), screensh
 - **Not verified here**: a live signed-in call on Google's production Meet UI (Google's own camera
   negotiation, reconnects, multiple devices, background blur interplay). The harness stands in for
   the Meet page; it exercises the extension side end-to-end, not Google's servers.
-- **Performance in the Meet iframe on weak hardware**: the iframe ran at ~5.4 fps at 960×540
+- **Performance in the Meet iframe on weak hardware**: the iframe ran at ~6.0 fps at 960×540
   (balanced) during the cold headless test on the 2-core / 4-thread CPU-delegate laptop while four
-  models loaded (earlier runs measured 4.6 fps and 2.9 fps with 12.7 s and 21.8 s first frames;
-  timings vary with machine load). Raw frames keep flowing until the first processed frame arrives,
+  models loaded (earlier runs measured 5.4, 4.6 and 2.9 fps with 10.7 s, 12.7 s and 21.8 s first
+  frames; timings vary with machine load). Raw frames keep flowing until the first processed frame arrives,
   so the tile is never black, and auto quality steps down if FPS stays low. On a GPU-accelerated
   desktop Chrome the pipeline runs on the GPU delegate and is far faster; see
   [BENCHMARKS.md](BENCHMARKS.md).
