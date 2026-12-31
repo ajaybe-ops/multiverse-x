@@ -79,8 +79,12 @@ for (const war of manifest.web_accessible_resources ?? []) {
 }
 
 /* ───────────── Create the ZIP and list its entries ─────────────
- * Windows uses .NET's ZipFile (fast, no extra tools); Linux/macOS use the standard `zip`/`unzip`
+ * Windows uses .NET's ZipArchive (fast, no extra tools); Linux/macOS use the standard `zip`/`unzip`
  * command-line tools. The archive always contains the *contents* of dist/ at its root.
+ *
+ * Entries are added one by one with explicit forward-slash names: ZipFile.CreateFromDirectory on
+ * Windows PowerShell (.NET Framework) writes backslash separators, which violates the ZIP spec
+ * (APPNOTE 4.4.17.1) and breaks extraction on macOS/Linux.
  */
 
 let entries;
@@ -92,7 +96,17 @@ $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 if (Test-Path -LiteralPath ${psQuote(zipPath)}) { Remove-Item -LiteralPath ${psQuote(zipPath)} -Force }
-[System.IO.Compression.ZipFile]::CreateFromDirectory(${psQuote(dist)}, ${psQuote(zipPath)}, [System.IO.Compression.CompressionLevel]::Optimal, $false)
+$distRoot = (Resolve-Path -LiteralPath ${psQuote(dist)}).Path
+$zip = [System.IO.Compression.ZipFile]::Open(${psQuote(zipPath)}, [System.IO.Compression.ZipArchiveMode]::Create)
+try {
+  $distFiles = Get-ChildItem -LiteralPath $distRoot -Recurse -File | Sort-Object FullName
+  foreach ($f in $distFiles) {
+    $rel = $f.FullName.Substring($distRoot.Length + 1).Replace('\\', '/')
+    [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $f.FullName, $rel, [System.IO.Compression.CompressionLevel]::Optimal)
+  }
+} finally {
+  $zip.Dispose()
+}
 $zip = [System.IO.Compression.ZipFile]::OpenRead(${psQuote(zipPath)})
 $entries = @($zip.Entries | ForEach-Object { @{ path = $_.FullName; bytes = $_.Length; compressed = $_.CompressedLength } })
 $zip.Dispose()
@@ -141,6 +155,15 @@ if (!entryPaths.has('manifest.json')) problems.push('manifest.json is not at the
 if (entryPaths.has('dist/manifest.json')) problems.push('archive nests files under dist/');
 for (const f of files) {
   if (!entryPaths.has(f.path)) problems.push(`missing from ZIP: ${f.path}`);
+}
+for (const e of entries) {
+  const raw = String(e.path);
+  if (raw.includes('\\') || raw.startsWith('/') || raw.startsWith('./')) {
+    problems.push(`non-portable entry name (must be relative with forward slashes): ${raw}`);
+  }
+}
+for (const p of entryPaths) {
+  if (!fileSet.has(p)) problems.push(`unexpected file in ZIP: ${p}`);
 }
 if (entries.length !== files.length) problems.push(`ZIP has ${entries.length} entries but dist/ has ${files.length} files`);
 if (problems.length) {

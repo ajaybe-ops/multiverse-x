@@ -140,8 +140,9 @@ See [MEET.md](MEET.md) for the full protocol. In short:
 `background.ts`) with `base: './'` and then bundles `meet-hook.ts` and `meet-bridge.ts` with esbuild
 as self-contained IIFEs (content scripts cannot be ES modules). It copies/validates the manifest and
 fails if any file referenced by the manifest is missing. `scripts/package.mjs` zips the contents of
-`dist/` (manifest at archive root) — with .NET `ZipFile` on Windows and the `zip` CLI elsewhere —
-then re-opens the archive, verifies every dist file is present, and records size + SHA-256.
+`dist/` (manifest at archive root) — with .NET `ZipArchive` on Windows and the `zip` CLI elsewhere —
+writing every entry with an explicit relative, forward-slash name. It then re-opens the archive,
+verifies every dist file is present and nothing else is, and records size + SHA-256.
 
 ## 8. Testing strategy
 

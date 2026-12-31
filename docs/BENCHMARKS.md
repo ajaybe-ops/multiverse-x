@@ -186,7 +186,8 @@ Source: [`docs/verification/package.json`](verification/package.json). Built by
 | Zipped | 18,598,306 bytes (**17.74 MiB**) |
 | Manifest at ZIP root | yes (`manifest_version: 3`, version `1.0.0`) |
 | Required files present | yes (all manifest pages, scripts, icons, WASM and models) |
-| SHA-256 (this run) | `337c9d6fc439f7c310615016446956b029b3566c4db78b62081a5806dfbc8a81` |
+| Entry names | relative, forward-slash separators (ZIP spec / portable across Windows, macOS, Linux); extraction round-trip compared against `dist/` byte-for-byte |
+| SHA-256 (this run) | `b28cb72194fecc3dd30436490071e3ffd78e507dedd97036819778902cf51918` |
 
 > The ZIP is rebuilt when a release tag is pushed, so the **authoritative hash of a downloaded
 > release** is the one in that release's `SHA256SUMS.txt` (see [SECURITY.md](../SECURITY.md)).
