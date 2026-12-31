@@ -1,0 +1,84 @@
+name: Bug report
+description: Something in the extension, Studio, Forge, Battle, Practice Lab or Meet integration is not working as documented.
+title: "bug: "
+labels: ["bug", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please do not include personal data, meeting links or secrets.
+        Security issues must go through the **Security** tab (see `SECURITY.md`), not this form.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Load the extension from ...
+        2. Open the Studio and equip ...
+        3. Press ... / show ... gesture
+        4. See ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: MULTIVERSE X version or commit
+      placeholder: "1.0.0 (release ZIP) or commit SHA"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area(s)
+      multiple: true
+      options:
+        - Studio / gallery / transformations
+        - Tracking / gestures / Practice Lab
+        - Abilities / FX / sound
+        - Battle mode
+        - Forge / custom legends
+        - Google Meet integration
+        - Popup / service worker / settings
+        - Build, packaging or verification
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: |
+        - OS: Windows 11 / macOS 15 / Ubuntu 24.04
+        - Chrome version: (from chrome://version)
+        - Camera: built-in / USB / none (Demo Feed)
+        - Loaded from: dist/ or unzipped release ZIP
+        - MediaPipe delegate: auto / CPU (?mp=cpu) / GPU (?mp=gpu)
+        - Browser window: visible or headless
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Console errors, screenshots or verification output
+      description: Copy any errors from chrome://extensions, the Studio console, or relevant lines from `npm run verify`. Screenshots help a lot for visual issues.
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: This is not a security vulnerability (those go through the Security tab).
+          required: true
+        - label: I reloaded the extension and the tab after installing/rebuilding.
+          required: false

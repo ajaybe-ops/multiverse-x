@@ -1,0 +1,388 @@
+{
+  "kind": "studio-and-popup",
+  "startedAt": "2026-12-31T08:42:04.913Z",
+  "finishedAt": "2026-12-31T08:43:39.477Z",
+  "durationMs": 94564,
+  "environment": {
+    "chrome": "Chrome/159.0.0.0",
+    "headless": true,
+    "platform": "win32 10.0.26200",
+    "cpu": "Intel(R) Core(TM) i3-10110U CPU @ 2.10GHz",
+    "cores": 4,
+    "totalMemGb": 7.8,
+    "node": "v26.13.0",
+    "webglRenderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "camera": "Chromium fake capture device (--use-fake-device-for-media-stream)"
+  },
+  "passed": 43,
+  "failed": 0,
+  "results": [
+    {
+      "name": "extension-service-worker",
+      "pass": true,
+      "detail": "chrome-extension://mgplpmhgfggalpfcodadhadiflagbchc/background.js"
+    },
+    {
+      "name": "studio-boots",
+      "pass": true,
+      "detail": "api exposed after 11049 ms, all 4 MediaPipe models ready after 15.1 s (cold start, includes WASM/model init)"
+    },
+    {
+      "name": "trackers-ready",
+      "pass": true,
+      "detail": "delegate=CPU"
+    },
+    {
+      "name": "ticker-truthful-fps",
+      "pass": true,
+      "detail": "median 17 fps at 854x480 (performance)"
+    },
+    {
+      "name": "camera-source-live",
+      "pass": true,
+      "detail": "kind=camera, badge=\"LIVE CAMERA\""
+    },
+    {
+      "name": "gallery-all-31",
+      "pass": true,
+      "detail": "31 builtin cards shown in \"All Legends\" (31 legends)"
+    },
+    {
+      "name": "universe-filters",
+      "pass": true,
+      "detail": "{\"Marvel\":8,\"DC\":6,\"Dragon Ball\":4,\"Naruto\":4,\"JJK\":3,\"Demon Slayer\":3,\"One Piece\":3}"
+    },
+    {
+      "name": "gallery-search",
+      "pass": true,
+      "detail": "\"spider\" → 1 result (spider-man)"
+    },
+    {
+      "name": "equip-card-click",
+      "pass": true,
+      "detail": "HUD=\"Doctor Strange\", wheel=[\"Mystic Portal\",\"Mirror Dimension Shield\",\"Crimson Bands of Cyttorak\"]"
+    },
+    {
+      "name": "transform-cinematic",
+      "pass": true,
+      "detail": "\"SORCERER SUPREME\" active immediately after equipping"
+    },
+    {
+      "name": "transform-overlay",
+      "pass": true,
+      "detail": "overlay \"SORCERER SUPREME\" progress 10%"
+    },
+    {
+      "name": "equip-each-universe",
+      "pass": true,
+      "detail": "{\"Marvel\":\"doctor-doom (wheel ok)\",\"DC\":\"batman (wheel ok)\",\"Dragon Ball\":\"goku (wheel ok)\",\"Naruto\":\"naruto (wheel ok)\",\"JJK\":\"gojo (wheel ok)\",\"Demon Slayer\":\"tanjiro (wheel ok)\",\"One Piece\":\"luffy (wheel ok)\"}"
+    },
+    {
+      "name": "ability-key-1",
+      "pass": true,
+      "detail": "\"Repulsor Blast\" cast, cooldown 2783 ms (422 ms after key)"
+    },
+    {
+      "name": "ability-wheel-active-class",
+      "pass": true,
+      "detail": "[\"ab-card fired active\",\"ab-card\",\"ab-card\"]"
+    },
+    {
+      "name": "ability-cooldown-blocked",
+      "pass": true,
+      "detail": "toast: \"Repulsor Blast is recharging — 2.8s left\""
+    },
+    {
+      "name": "ability-wheel-click",
+      "pass": true,
+      "detail": "\"Unibeam\" active; previous ended=true"
+    },
+    {
+      "name": "ability-key-3",
+      "pass": true,
+      "detail": "third ability cast from keyboard"
+    },
+    {
+      "name": "ability-panel-cast-button",
+      "pass": true,
+      "detail": "right-panel Cast button fires the ability after cooldown"
+    },
+    {
+      "name": "bypass-toggle",
+      "pass": true,
+      "detail": "click → \"ORIGINAL CAM\", key B → \"TRANSFORMED\""
+    },
+    {
+      "name": "transform-replay-key-T",
+      "pass": true,
+      "detail": "overlay on at 14% → cleared after 2600 ms"
+    },
+    {
+      "name": "fx-quality-preset",
+      "pass": true,
+      "detail": "Perf → 854×480, persisted quality=performance"
+    },
+    {
+      "name": "fx-hud-toggle",
+      "pass": true,
+      "detail": "HUD display when disabled: none"
+    },
+    {
+      "name": "battle-enter",
+      "pass": true,
+      "detail": "A options=31, B=\"doctor-doom\", presets=6"
+    },
+    {
+      "name": "battle-preset",
+      "pass": true,
+      "detail": "preset \"Goku vs Superman\" → A=goku, B=superman"
+    },
+    {
+      "name": "battle-clash",
+      "pass": true,
+      "detail": "\"Goku  ⚔  Superman\" · casts=[\"A:Nano Assembly\",\"B:Shield of Latveria\",\"A:Ultra Instinct\",\"B:Solar Flare\",\"A:Ultra Instinct\",\"B:Solar Flare\",\"B:Solar Flare\"] · score={\"a\":2,\"b\":3}"
+    },
+    {
+      "name": "battle-next-clash-scheduled",
+      "pass": true,
+      "detail": "clash timer HUD: \"⚡ CLASH!!\""
+    },
+    {
+      "name": "battle-auto-abilities",
+      "pass": true,
+      "detail": "B auto casts=[\"Heat Vision\"] · score A=2 (HUD 2) B=3 (HUD 3)"
+    },
+    {
+      "name": "battle-swap",
+      "pass": true,
+      "detail": "A=superman, B=goku, toast=\"Fighters swapped.\""
+    },
+    {
+      "name": "practice-overlay",
+      "pass": true,
+      "detail": "\"Drill 1 of 3 · Heat Vision\" · gesture \"Peace sign near face\" · status \"Show the gesture to the camera\" · 0 / 3 cleared"
+    },
+    {
+      "name": "practice-next-drill",
+      "pass": true,
+      "detail": "\"Drill 2 of 3 · Solar Flight\""
+    },
+    {
+      "name": "forge-open-live-preview",
+      "pass": true,
+      "detail": "preview \"Nova Sovereign\" (custom-mybbh0ic) is on stage; 7 text inputs, 15 selects"
+    },
+    {
+      "name": "forge-edit-preview",
+      "pass": true,
+      "detail": "{\"name\":\"Test Sentinel\",\"id\":\"custom-mybbh0ic\",\"custom\":true,\"abilities\":[\"Starfall Cannon [shield · peace · near_face]\",\"Event Horizon [shield · finger_cross · any]\",\"Supernova Domain [domain · two_palms · any]\"],\"head\":\"custom:crown:spiky:#e2e8f0\",\"weapon\":\"katana\"}"
+    },
+    {
+      "name": "forge-save-equip",
+      "pass": true,
+      "detail": "stored=1 (\"Test Sentinel\", 3 abilities) · equipped=custom-mybbh0ic · custom rail count=1 · saved cards=1"
+    },
+    {
+      "name": "custom-in-gallery",
+      "pass": true,
+      "detail": "universe=Custom, card+wheel ok: [\"Starfall Cannon\",\"Event Horizon\",\"Supernova Domain\"]"
+    },
+    {
+      "name": "forge-reopen-saved",
+      "pass": true,
+      "detail": "restored input \"Test Sentinel\", delete button visible"
+    },
+    {
+      "name": "forge-delete",
+      "pass": true,
+      "detail": "storage empty, custom rail=0, restored equipped legend=iron-man, toast \"Deleted \"Test Sentinel\".\""
+    },
+    {
+      "name": "popup-loads",
+      "pass": true,
+      "detail": "31 legends in 7 universe groups · selected \"Iron Man\" · \"OFF — raw camera\""
+    },
+    {
+      "name": "popup-meet-toggle",
+      "pass": true,
+      "detail": "mvx_meet_config: enabled=true, characterId=goku, quality=auto, stamp=true"
+    },
+    {
+      "name": "studio-follows-storage",
+      "pass": true,
+      "detail": "popup toggle ON was mirrored into the already-open studio tab"
+    },
+    {
+      "name": "meet-toggle-off-sync",
+      "pass": true,
+      "detail": "popup OFF → storage enabled=false → studio label \"MEET: OFF\""
+    },
+    {
+      "name": "studio-meet-button",
+      "pass": true,
+      "detail": "ON → config written for \"iron-man\" (quality auto); OFF again"
+    },
+    {
+      "name": "gesture-pane",
+      "pass": true,
+      "detail": "codex items=12, mapped abilities=3"
+    },
+    {
+      "name": "no-runtime-errors",
+      "pass": true,
+      "detail": "pageErrors=0, console errors=0 (4 benign MediaPipe \"INFO: Created TensorFlow Lite XNNPACK delegate\" notices), engine detect/frame errors=0, trackerErrors=0"
+    }
+  ],
+  "benchmark": {
+    "source": "studio.html, fake camera device, headless=true",
+    "note": "Auto quality starts at balanced (1280x720) and may downgrade to performance (854x480) + staggered heavy tracking when measured FPS stays below 24. FPS uses real wall-clock frame time.",
+    "coldBootMs": 15113,
+    "apiExposedMs": 11049,
+    "quality": "performance",
+    "settingsQuality": "auto",
+    "heavyTracking": true,
+    "resolution": "854x480",
+    "delegate": "CPU",
+    "trackersRunning": {
+      "face": "ready",
+      "hands": "ready",
+      "pose": "ready",
+      "segmentation": "ready"
+    },
+    "samples": [
+      {
+        "t": 23393,
+        "fps": 15.2,
+        "renderMs": 1,
+        "trackingMs": 60.6,
+        "processMs": 61.7,
+        "frames": 149,
+        "dropped": 75,
+        "quality": "performance",
+        "heavyTracking": true,
+        "resolution": "854x480"
+      },
+      {
+        "t": 24569,
+        "fps": 17,
+        "renderMs": 0.9,
+        "trackingMs": 52.6,
+        "processMs": 53.5,
+        "frames": 168,
+        "dropped": 84,
+        "quality": "performance",
+        "heavyTracking": true,
+        "resolution": "854x480"
+      },
+      {
+        "t": 25589,
+        "fps": 19,
+        "renderMs": 1.1,
+        "trackingMs": 43.3,
+        "processMs": 44.4,
+        "frames": 188,
+        "dropped": 91,
+        "quality": "performance",
+        "heavyTracking": true,
+        "resolution": "854x480"
+      },
+      {
+        "t": 26652,
+        "fps": 21.7,
+        "renderMs": 0.9,
+        "trackingMs": 37.9,
+        "processMs": 38.8,
+        "frames": 208,
+        "dropped": 97,
+        "quality": "performance",
+        "heavyTracking": true,
+        "resolution": "854x480"
+      },
+      {
+        "t": 27702,
+        "fps": 20.2,
+        "renderMs": 1.3,
+        "trackingMs": 38.9,
+        "processMs": 40.2,
+        "frames": 230,
+        "dropped": 106,
+        "quality": "performance",
+        "heavyTracking": true,
+        "resolution": "854x480"
+      },
+      {
+        "t": 28810,
+        "fps": 12.7,
+        "renderMs": 1,
+        "trackingMs": 73.8,
+        "processMs": 74.8,
+        "frames": 245,
+        "dropped": 118,
+        "quality": "performance",
+        "heavyTracking": true,
+        "resolution": "854x480"
+      },
+      {
+        "t": 29961,
+        "fps": 13.9,
+        "renderMs": 1.6,
+        "trackingMs": 63.7,
+        "processMs": 65.4,
+        "frames": 262,
+        "dropped": 127,
+        "quality": "performance",
+        "heavyTracking": true,
+        "resolution": "854x480"
+      }
+    ],
+    "summary": {
+      "fps": {
+        "min": 12.7,
+        "median": 17,
+        "max": 21.7
+      },
+      "renderMs": {
+        "min": 0.9,
+        "median": 1,
+        "max": 1.6
+      },
+      "trackingMsPerFrame": {
+        "min": 37.9,
+        "median": 52.6,
+        "max": 73.8
+      },
+      "processMsPerFrame": {
+        "min": 38.8,
+        "median": 53.5,
+        "max": 74.8
+      }
+    }
+  },
+  "diagnostics": {
+    "consoleErrors": [],
+    "consoleBenign": [
+      "INFO: Created TensorFlow Lite XNNPACK delegate for CPU.",
+      "INFO: Created TensorFlow Lite XNNPACK delegate for CPU.",
+      "INFO: Created TensorFlow Lite XNNPACK delegate for CPU.",
+      "INFO: Created TensorFlow Lite XNNPACK delegate for CPU."
+    ],
+    "pageErrors": [],
+    "engineErrors": [],
+    "trackerErrors": []
+  },
+  "info": {
+    "secondCamera": {
+      "btn": "◉ 2nd Camera",
+      "toast": "Only one camera detected — Fighter 2 mirrors your main feed. Plug in a second camera to go head-to-head."
+    },
+    "practiceStatus": "Show the gesture to the camera",
+    "practiceScore": "0 / 3 cleared"
+  },
+  "screenshots": [
+    "01-studio.png",
+    "02-battle.png",
+    "04-practice.png",
+    "03-forge.png",
+    "05-popup.png"
+  ]
+}

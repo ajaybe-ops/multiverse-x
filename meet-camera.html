@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MULTIVERSE X — Camera Engine</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #04050a;
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+      }
+      #meet-camera-stage {
+        width: 100vw;
+        height: 100vh;
+        object-fit: contain;
+        display: block;
+      }
+      #meet-camera-status {
+        position: fixed;
+        left: 0;
+        top: 0;
+        font: 10px/1.2 monospace;
+        color: #8ff;
+        background: rgba(0, 0, 0, 0.45);
+        padding: 2px 4px;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="meet-camera-stage" width="1280" height="720"></canvas>
+    <div id="meet-camera-status">MVX CAMERA</div>
+    <script type="module" src="/src/meet/meet-camera.ts"></script>
+  </body>
+</html>

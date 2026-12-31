@@ -1,0 +1,57 @@
+name: Feature request
+description: Suggest a new legend, ability, visual effect, Forge option, UI improvement or workflow.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        MULTIVERSE X must stay **local-only**: no runtime network calls, no accounts, no paid APIs,
+        and no copyrighted art or audio assets. Ideas that respect that are very welcome.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem or opportunity does this address?
+      description: Describe the current limitation or the experience you want to create.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should happen? For a legend, list its transformation, 3 abilities, gestures and visual style. For an ability, describe the effect and sound. For UI changes, a sketch or mock-up helps.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area(s)
+      multiple: true
+      options:
+        - New legend(s)
+        - New ability / effect / sound
+        - Gestures / tracking / Practice Lab
+        - Battle mode
+        - Forge / custom legends
+        - Google Meet integration
+        - Studio UI / accessibility
+        - Performance
+        - Docs / verification / tooling
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing workarounds, other designs, or related tools.
+    validations:
+      required: false
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints
+      options:
+        - label: This can run fully offline with the bundled MediaPipe + Three.js stack (no new mandatory network or paid service).
+          required: true
+        - label: I understand new visual/audio assets must be original and generated in code or licensed for MIT redistribution.
+          required: true

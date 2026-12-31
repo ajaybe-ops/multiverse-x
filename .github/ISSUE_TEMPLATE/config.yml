@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/ajaybe-ops/multiverse-x/security/advisories/new
+    about: Report security issues privately through GitHub Security Advisories. Do not open a public issue.
+  - name: Setup and troubleshooting guide
+    url: https://github.com/ajaybe-ops/multiverse-x/blob/main/docs/SETUP.md
+    about: Installation, Studio tour, keyboard shortcuts, Google Meet usage, permissions and common fixes.
+  - name: What is verified (and what is not)?
+    url: https://github.com/ajaybe-ops/multiverse-x/blob/main/docs/BENCHMARKS.md
+    about: Verification coverage, benchmark environment, honest limitations (live Meet calls, real hand tracking in CI, second camera).

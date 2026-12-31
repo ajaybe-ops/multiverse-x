@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output — `npm run build` recreates dist/ (Load unpacked target)
+dist/
+*.tsbuildinfo
+.vite/
+
+# Packaged extension — attached to GitHub Releases, recreated by `npm run package`
+*.zip
+
+# Logs and test output
+*.log
+npm-debug.log*
+coverage/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,21 @@
+# Normalise text files to LF in the repository and in working trees
+* text=auto eol=lf
+
+# Windows scripts keep CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary assets — never diff or convert
+*.png binary
+*.ico binary
+*.zip binary
+*.wasm binary
+*.task binary
+*.tflite binary
+*.woff binary
+*.woff2 binary
+
+# Keep generated verification evidence and screenshots out of language stats
+docs/verification/*.png binary
+docs/verification/*.json linguist-generated=true

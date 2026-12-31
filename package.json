@@ -1,0 +1,58 @@
+{
+  "name": "multiverse-x",
+  "version": "1.0.0",
+  "description": "MULTIVERSE X - local real-time character transformation studio for Chrome (Manifest V3) with Google Meet camera replacement.",
+  "private": true,
+  "type": "module",
+  "author": "Ajay Krishna M. (https://github.com/ajaybe-ops)",
+  "license": "MIT",
+  "homepage": "https://github.com/ajaybe-ops/multiverse-x#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ajaybe-ops/multiverse-x.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ajaybe-ops/multiverse-x/issues"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify:studio": "node scripts/verify-extension.mjs",
+    "verify:meet": "node scripts/verify-meet.mjs",
+    "verify": "node scripts/verify-extension.mjs && node scripts/verify-meet.mjs",
+    "package": "node scripts/package.mjs",
+    "all": "npm run typecheck && npm run test && npm run build && npm run verify && npm run package"
+  },
+  "keywords": [
+    "chrome-extension",
+    "manifest-v3",
+    "mediapipe",
+    "threejs",
+    "webgl",
+    "glsl",
+    "webcam",
+    "google-meet",
+    "gesture-recognition",
+    "computer-vision",
+    "typescript"
+  ],
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/three": "^0.188.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

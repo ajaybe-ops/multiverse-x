@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MULTIVERSE X</title>
+    <link rel="stylesheet" href="/src/ui/popup.css" />
+  </head>
+  <body>
+    <div id="popup">
+      <header class="p-head">
+        <div class="p-logo"><span>X</span></div>
+        <div>
+          <div class="p-name">MULTIVERSE<span>X</span></div>
+          <div class="p-sub">MEET CAMERA BRIDGE</div>
+        </div>
+        <div class="p-ver">v1.0</div>
+      </header>
+
+      <section class="p-card" id="meet-card">
+        <div class="p-row">
+          <div>
+            <div class="p-label">Transformed Meet camera</div>
+            <div class="p-state" id="meet-state">OFF — raw camera</div>
+          </div>
+          <label class="p-switch">
+            <input type="checkbox" id="meet-toggle" />
+            <span></span>
+          </label>
+        </div>
+        <div class="p-hint" id="meet-hint">Open meet.google.com and join a call to use your legend as the camera.</div>
+      </section>
+
+      <section class="p-card">
+        <div class="p-field">
+          <label for="char-select">Active legend</label>
+          <select id="char-select"></select>
+        </div>
+        <div class="p-grid">
+          <div class="p-field">
+            <label for="quality-select">Quality</label>
+            <select id="quality-select">
+              <option value="auto">Auto</option>
+              <option value="performance">Performance</option>
+              <option value="balanced">Balanced</option>
+              <option value="cinematic">Cinematic</option>
+            </select>
+          </div>
+          <div class="p-field">
+            <label>Mirror output</label>
+            <label class="p-check"><input type="checkbox" id="mirror-toggle" /><span>Mirror Meet video</span></label>
+          </div>
+        </div>
+        <div class="p-preview" id="char-preview">
+          <canvas id="char-thumb" width="72" height="72"></canvas>
+          <div>
+            <div class="p-char-name" id="char-name">—</div>
+            <div class="p-char-title" id="char-title"></div>
+            <div class="p-char-ability" id="char-ability"></div>
+          </div>
+        </div>
+      </section>
+
+      <button class="p-btn p-btn-primary" id="open-studio">✦ Open the Studio</button>
+      <div class="p-foot">100% on-device processing · no cloud, no uploads</div>
+    </div>
+    <script type="module" src="/src/ui/popup.ts"></script>
+  </body>
+</html>

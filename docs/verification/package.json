@@ -1,0 +1,88 @@
+{
+  "kind": "package",
+  "createdAt": "2026-12-31T08:44:10.111Z",
+  "archive": "multiverse-x-extension.zip",
+  "bytes": 18598306,
+  "sha256": "337c9d6fc439f7c310615016446956b029b3566c4db78b62081a5806dfbc8a81",
+  "fileCount": 25,
+  "uncompressedBytes": 32857943,
+  "manifestAtRoot": true,
+  "manifest": {
+    "name": "MULTIVERSE X — Real-Time Character Studio & Meet Camera",
+    "version": "1.0.0",
+    "manifest_version": 3
+  },
+  "topLevel": {
+    "assets/": {
+      "files": 8,
+      "bytes": 1061413
+    },
+    "(root)": {
+      "files": 7,
+      "bytes": 20870
+    },
+    "icons/": {
+      "files": 4,
+      "bytes": 31517
+    },
+    "mediapipe/": {
+      "files": 2,
+      "bytes": 14139159
+    },
+    "models/": {
+      "files": 4,
+      "bytes": 17604984
+    }
+  },
+  "largestFiles": [
+    {
+      "path": "mediapipe/wasm/vision_wasm_internal.wasm",
+      "bytes": 13793926
+    },
+    {
+      "path": "models/hand_landmarker.task",
+      "bytes": 7819105
+    },
+    {
+      "path": "models/pose_landmarker_lite.task",
+      "bytes": 5777746
+    },
+    {
+      "path": "models/face_landmarker.task",
+      "bytes": 3758596
+    },
+    {
+      "path": "assets/chunk-DIbeh4OQ.js",
+      "bytes": 819363
+    },
+    {
+      "path": "mediapipe/wasm/vision_wasm_internal.js",
+      "bytes": 345233
+    },
+    {
+      "path": "models/selfie_segmenter.tflite",
+      "bytes": 249537
+    },
+    {
+      "path": "assets/chunk-vy1ZP_rn.js",
+      "bytes": 144757
+    },
+    {
+      "path": "assets/studio-Bzg1SP-e.js",
+      "bytes": 50561
+    },
+    {
+      "path": "assets/studio-DOCyOQUi.css",
+      "bytes": 34996
+    },
+    {
+      "path": "icons/icon128.png",
+      "bytes": 24008
+    },
+    {
+      "path": "studio.html",
+      "bytes": 9120
+    }
+  ],
+  "requiredFilesPresent": true
+}

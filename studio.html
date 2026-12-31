@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MULTIVERSE X — Character Studio</title>
+    <link rel="stylesheet" href="/src/ui/studio.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span>X</span></div>
+          <div class="brand-text">
+            <div class="brand-name">MULTIVERSE<span>X</span></div>
+            <div class="brand-sub">REAL-TIME CHARACTER STUDIO</div>
+          </div>
+        </div>
+
+        <nav class="mode-tabs" id="mode-tabs" aria-label="Studio mode">
+          <button class="mode-tab active" data-mode="studio"><i>◆</i><span>Studio</span></button>
+          <button class="mode-tab" data-mode="battle"><i>⚔</i><span>Battle</span></button>
+          <button class="mode-tab" data-mode="forge"><i>✦</i><span>Forge</span></button>
+          <button class="mode-tab" data-mode="practice"><i>◎</i><span>Practice Lab</span></button>
+        </nav>
+
+        <div class="top-status">
+          <div class="chip" id="chip-fps" title="Render frames per second"><b>--</b><span>FPS</span></div>
+          <div class="chip" id="chip-quality" title="Active quality tier (auto adapts to your hardware)"><b>--</b><span>QUALITY</span></div>
+          <div class="chip chip-wide" id="chip-res" title="Internal processing resolution"><b>--</b><span>RES</span></div>
+          <button class="btn btn-ghost" id="btn-bypass" title="Instantly switch between original camera and transformed video (B)">
+            <span class="dot"></span><span id="btn-bypass-label">ORIGINAL CAM</span>
+          </button>
+          <button class="btn btn-meet" id="btn-meet-live" title="Write the current transformation to the Google Meet camera bridge">
+            <span class="dot"></span><span id="btn-meet-label">MEET: OFF</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main" id="main">
+        <!-- Universe rail -->
+        <aside class="rail" id="universe-rail" aria-label="Universes"></aside>
+
+        <!-- Character gallery -->
+        <section class="gallery" id="gallery">
+          <div class="gallery-head">
+            <div>
+              <div class="eyebrow" id="gallery-eyebrow">UNIVERSE</div>
+              <h2 id="gallery-title">All Legends</h2>
+            </div>
+            <div class="gallery-count" id="gallery-count">0</div>
+          </div>
+          <div class="gallery-search">
+            <input id="gallery-search" type="search" placeholder="Search legends…" autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="gallery-grid" id="gallery-grid"></div>
+          <div class="gallery-hint" id="gallery-hint">Tap a legend to transform. Their 3 abilities appear in the ability wheel below the stage.</div>
+        </section>
+
+        <!-- Forge editor (only visible in forge mode) -->
+        <section class="forge-panel" id="forge-panel" aria-label="Custom character forge"></section>
+
+        <!-- Stage -->
+        <section class="stage-col" id="stage-col">
+          <div class="stage-wrap" id="stage-wrap">
+            <canvas id="stage" width="960" height="540"></canvas>
+
+            <div class="stage-vignette" aria-hidden="true"></div>
+
+            <!-- Source badge -->
+            <div class="source-badge" id="source-badge"><span class="sdot"></span><span id="source-label">STARTING CAMERA…</span></div>
+
+            <!-- HUD: equipped legend -->
+            <div class="ov-hud" id="ov-hud">
+              <div class="hud-universe" id="hud-universe">STUDIO</div>
+              <div class="hud-name" id="hud-name">—</div>
+              <div class="hud-title" id="hud-title"></div>
+              <div class="hud-abilities" id="hud-abilities"></div>
+            </div>
+
+            <!-- Transform progress -->
+            <div class="ov-transform" id="ov-transform">
+              <div class="tf-kicker">TRANSFORMATION</div>
+              <div class="tf-name" id="tf-name"></div>
+              <div class="tf-tagline" id="tf-tagline"></div>
+              <div class="tf-bar"><div class="tf-fill" id="tf-fill"></div></div>
+            </div>
+
+            <!-- Cinematic banner -->
+            <div class="ov-banner" id="ov-banner">
+              <div class="banner-line"></div>
+              <div class="banner-kicker" id="banner-kicker"></div>
+              <div class="banner-title" id="banner-title"></div>
+              <div class="banner-sub" id="banner-sub"></div>
+              <div class="banner-line"></div>
+            </div>
+
+            <!-- Battle bar -->
+            <div class="ov-battle" id="ov-battle">
+              <div class="battle-row">
+                <div class="battle-side side-a">
+                  <span class="side-tag">P1</span>
+                  <select id="battle-a" title="Fighter A"></select>
+                  <span class="score" id="score-a">0</span>
+                </div>
+                <div class="battle-mid">
+                  <div class="vs">VS</div>
+                  <div class="clash-timer" id="clash-timer">CLASH IN —</div>
+                </div>
+                <div class="battle-side side-b">
+                  <span class="score" id="score-b">0</span>
+                  <select id="battle-b" title="Fighter B"></select>
+                  <span class="side-tag tag-b">P2</span>
+                </div>
+              </div>
+              <div class="battle-actions">
+                <div class="preset-chips" id="battle-presets"></div>
+                <div class="battle-btns">
+                  <button class="btn btn-sm" id="btn-swap">⇄ Swap</button>
+                  <button class="btn btn-sm" id="btn-cam-b">◉ 2nd Camera</button>
+                  <button class="btn btn-sm btn-accent" id="btn-clash">⚡ Clash Now</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Practice lab overlay -->
+            <div class="ov-practice" id="ov-practice">
+              <div class="practice-head">
+                <span class="eyebrow">PRACTICE LAB</span>
+                <button class="btn btn-xs" id="btn-next-drill">Next drill ▸</button>
+              </div>
+              <div class="drill-title" id="drill-title">—</div>
+              <div class="drill-gesture" id="drill-gesture">—</div>
+              <div class="drill-desc" id="drill-desc"></div>
+              <div class="drill-meter"><div class="drill-fill" id="drill-fill"></div></div>
+              <div class="drill-foot"><span id="drill-status">Show the gesture to the camera</span><span id="drill-score">0 / 0</span></div>
+            </div>
+
+            <!-- Ability wheel -->
+            <div class="ov-wheel" id="ov-wheel"></div>
+
+            <!-- Live gesture readout -->
+            <div class="ov-gesture" id="ov-gesture">
+              <span class="g-label">GESTURE</span>
+              <span class="g-sign" id="gesture-sign">—</span>
+              <span class="g-sep"></span>
+              <span class="g-info" id="gesture-info">no hand detected</span>
+            </div>
+
+            <!-- Toast -->
+            <div class="stage-toast" id="stage-toast"></div>
+          </div>
+
+          <div class="stage-foot">
+            <div class="trackers" id="tracker-chips">
+              <div class="trk" id="trk-face"><i></i><span>FACE</span></div>
+              <div class="trk" id="trk-hands"><i></i><span>HANDS</span></div>
+              <div class="trk" id="trk-pose"><i></i><span>POSE</span></div>
+              <div class="trk" id="trk-seg"><i></i><span>MASK</span></div>
+              <div class="trk trk-delegate" id="trk-delegate"><i></i><span>INIT…</span></div>
+            </div>
+            <div class="stage-ticker" id="stage-ticker">Engine booting…</div>
+          </div>
+        </section>
+
+        <!-- Right panel -->
+        <aside class="right-panel" id="right-panel">
+          <div class="right-tabs" id="right-tabs">
+            <button class="rtab active" data-tab="character">Legend</button>
+            <button class="rtab" data-tab="fx">FX &amp; Camera</button>
+            <button class="rtab" data-tab="gestures">Gestures</button>
+            <button class="rtab" data-tab="meet">Meet</button>
+          </div>
+          <div class="right-body">
+            <div class="rpane active" id="pane-character"></div>
+            <div class="rpane" id="pane-fx"></div>
+            <div class="rpane" id="pane-gestures"></div>
+            <div class="rpane" id="pane-meet"></div>
+          </div>
+        </aside>
+
+        <!-- Forge side list (only visible in forge mode) -->
+        <aside class="forge-side" id="forge-side"></aside>
+      </main>
+    </div>
+
+    <script type="module" src="/src/ui/studio.ts"></script>
+  </body>
+</html>

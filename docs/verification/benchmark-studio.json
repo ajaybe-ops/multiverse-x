@@ -1,0 +1,138 @@
+{
+  "environment": {
+    "chrome": "Chrome/159.0.0.0",
+    "headless": true,
+    "platform": "win32 10.0.26200",
+    "cpu": "Intel(R) Core(TM) i3-10110U CPU @ 2.10GHz",
+    "cores": 4,
+    "totalMemGb": 7.8,
+    "node": "v26.13.0",
+    "webglRenderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "camera": "Chromium fake capture device (--use-fake-device-for-media-stream)"
+  },
+  "benchmark": {
+    "source": "studio.html, fake camera device, headless=true",
+    "note": "Auto quality starts at balanced (1280x720) and may downgrade to performance (854x480) + staggered heavy tracking when measured FPS stays below 24. FPS uses real wall-clock frame time.",
+    "coldBootMs": 15113,
+    "apiExposedMs": 11049,
+    "quality": "performance",
+    "settingsQuality": "auto",
+    "heavyTracking": true,
+    "resolution": "854x480",
+    "delegate": "CPU",
+    "trackersRunning": {
+      "face": "ready",
+      "hands": "ready",
+      "pose": "ready",
+      "segmentation": "ready"
+    },
+    "samples": [
+      {
+        "t": 23393,
+        "fps": 15.2,
+        "renderMs": 1,
+        "trackingMs": 60.6,
+        "processMs": 61.7,
+        "frames": 149,
+        "dropped": 75,
+        "quality": "performance",
+        "heavyTracking": true,
+        "resolution": "854x480"
+      },
+      {
+        "t": 24569,
+        "fps": 17,
+        "renderMs": 0.9,
+        "trackingMs": 52.6,
+        "processMs": 53.5,
+        "frames": 168,
+        "dropped": 84,
+        "quality": "performance",
+        "heavyTracking": true,
+        "resolution": "854x480"
+      },
+      {
+        "t": 25589,
+        "fps": 19,
+        "renderMs": 1.1,
+        "trackingMs": 43.3,
+        "processMs": 44.4,
+        "frames": 188,
+        "dropped": 91,
+        "quality": "performance",
+        "heavyTracking": true,
+        "resolution": "854x480"
+      },
+      {
+        "t": 26652,
+        "fps": 21.7,
+        "renderMs": 0.9,
+        "trackingMs": 37.9,
+        "processMs": 38.8,
+        "frames": 208,
+        "dropped": 97,
+        "quality": "performance",
+        "heavyTracking": true,
+        "resolution": "854x480"
+      },
+      {
+        "t": 27702,
+        "fps": 20.2,
+        "renderMs": 1.3,
+        "trackingMs": 38.9,
+        "processMs": 40.2,
+        "frames": 230,
+        "dropped": 106,
+        "quality": "performance",
+        "heavyTracking": true,
+        "resolution": "854x480"
+      },
+      {
+        "t": 28810,
+        "fps": 12.7,
+        "renderMs": 1,
+        "trackingMs": 73.8,
+        "processMs": 74.8,
+        "frames": 245,
+        "dropped": 118,
+        "quality": "performance",
+        "heavyTracking": true,
+        "resolution": "854x480"
+      },
+      {
+        "t": 29961,
+        "fps": 13.9,
+        "renderMs": 1.6,
+        "trackingMs": 63.7,
+        "processMs": 65.4,
+        "frames": 262,
+        "dropped": 127,
+        "quality": "performance",
+        "heavyTracking": true,
+        "resolution": "854x480"
+      }
+    ],
+    "summary": {
+      "fps": {
+        "min": 12.7,
+        "median": 17,
+        "max": 21.7
+      },
+      "renderMs": {
+        "min": 0.9,
+        "median": 1,
+        "max": 1.6
+      },
+      "trackingMsPerFrame": {
+        "min": 37.9,
+        "median": 52.6,
+        "max": 73.8
+      },
+      "processMsPerFrame": {
+        "min": 38.8,
+        "median": 53.5,
+        "max": 74.8
+      }
+    }
+  }
+}

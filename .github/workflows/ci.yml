@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: Typecheck, unit tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck (src + tests)
+        run: npm run typecheck
+
+      - name: Unit tests (Vitest)
+        run: npm test
+
+      - name: Build extension (dist/)
+        run: npm run build
+
+      - name: Upload unpacked extension
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiverse-x-dist
+          path: dist/
+          retention-days: 14
+          if-no-files-found: error
+
+  e2e:
+    name: Extension and Meet E2E (Chrome, Windows)
+    needs: unit
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      CHROME_PATH: C:\Program Files\Google\Chrome\Application\chrome.exe
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build extension (dist/)
+        run: npm run build
+
+      - name: Studio + popup verification (43 checks, benchmark, screenshots)
+        run: npm run verify:studio
+
+      - name: Google Meet protocol harness (16 checks)
+        run: npm run verify:meet
+
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-evidence
+          path: docs/verification/
+          retention-days: 14
+          if-no-files-found: warn

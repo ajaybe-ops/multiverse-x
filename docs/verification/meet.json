@@ -1,0 +1,289 @@
+{
+  "kind": "meet-protocol-harness",
+  "startedAt": "2026-12-31T08:43:40.773Z",
+  "finishedAt": "2026-12-31T08:44:05.927Z",
+  "durationMs": 25154,
+  "environment": {
+    "chrome": "159.0.8154.6",
+    "headless": true,
+    "platform": "win32 10.0.26200",
+    "cpu": "Intel(R) Core(TM) i3-10110U CPU @ 2.10GHz",
+    "cores": 4,
+    "totalMemGb": 7.8,
+    "node": "v26.13.0",
+    "camera": "Chromium fake capture device (--use-fake-device-for-media-stream)",
+    "page": "https://meet.google.com/mvx-harness (document fulfilled locally via Playwright route; real manifest content scripts injected by Chrome)"
+  },
+  "passed": 16,
+  "failed": 0,
+  "results": [
+    {
+      "name": "extension-service-worker",
+      "pass": true,
+      "detail": "chrome-extension://mgplpmhgfggalpfcodadhadiflagbchc/background.js"
+    },
+    {
+      "name": "meet-url-served",
+      "pass": true,
+      "detail": "url=https://meet.google.com/mvx-harness, fulfilled locally"
+    },
+    {
+      "name": "main-world-hook-injected",
+      "pass": true,
+      "detail": "window.__mvxHooked === true (meet-hook.js, world MAIN, document_start)"
+    },
+    {
+      "name": "isolated-bridge-iframe",
+      "pass": true,
+      "detail": "chrome-extension://mgplpmhgfggalpfcodadhadiflagbchc/meet-camera.html · rendered 2×2px, opacity 0.001, pointer-events none"
+    },
+    {
+      "name": "camera-iframe-present",
+      "pass": true,
+      "detail": "chrome-extension://mgplpmhgfggalpfcodadhadiflagbchc/meet-camera.html"
+    },
+    {
+      "name": "camera-engine-boot",
+      "pass": true,
+      "detail": "engine initialised in 642 ms (iframe boot; MediaPipe keeps loading in the background) · config enabled=false"
+    },
+    {
+      "name": "getumedia-returns-track",
+      "pass": true,
+      "detail": "video track \"A5jVECBE4DeLQeNakcAY2UDTfqk0P7M9eONXHosyq/Uh74Wz5L21+mpEXPcArP5lXAHDqZ9+l2qH7M4MrxO+xg==\" 1280×720 (live) · audio track \"Fake Default Audio Input\" (live), stream has 2 tracks"
+    },
+    {
+      "name": "phase-a-raw-frames",
+      "pass": true,
+      "detail": "preview 1280×720 · mean RGB [5.9,146.4,2.3] · 4/4 distinct frames · self-diff 0.5"
+    },
+    {
+      "name": "phase-b-processed-frames",
+      "pass": true,
+      "detail": "camera iframe processed 4 frames in 10730 ms · parent preview distinct frames 8/8 · mean RGB [75.8,42.6,37.5] · grid diff vs raw 32.25 (max channel shift 103.8)"
+    },
+    {
+      "name": "engine-inside-iframe",
+      "pass": true,
+      "detail": "character=iron-man:ironman:#e62429#ffc53d#8ff4ff · frames=25 · quality=balanced 960×540 · trackers face/hands/pose/seg=ready/ready/ready/ready (CPU)"
+    },
+    {
+      "name": "meet-stream-matches-engine",
+      "pass": true,
+      "detail": "engine canvas 960×540 mean RGB [75.2,41.8,36.8] vs Meet stream preview [75.5,42.1,37.1] → grid diff 0.47 (threshold < 14, accounts for encoding + one frame of lag)"
+    },
+    {
+      "name": "live-legend-switch",
+      "pass": true,
+      "detail": "storage config → iframe character goku (+4 processed frames in 200 ms)"
+    },
+    {
+      "name": "phase-c-toggle-off-restores-raw",
+      "pass": true,
+      "detail": "toggle relayed in 634 ms · engine processed 0 more frame(s) after toggle · preview mean RGB [6.5,147.2,2.4] · grid diff vs raw 0.84 · vs processed 31.77 · distinct frames 6/6"
+    },
+    {
+      "name": "audio-track-preserved",
+      "pass": true,
+      "detail": "audio track id unchanged (2c1cad61…), live=true, muted=false, label \"Fake Default Audio Input\""
+    },
+    {
+      "name": "video-track-stable",
+      "pass": true,
+      "detail": "same canvas-captured video track \"A5jVECBE4DeLQeNakcAY2UDTfqk0P7M9eONXHosyq/Uh74Wz5L21+mpEXPcArP5lXAHDqZ9+l2qH7M4MrxO+xg==\" still live after 2 toggles"
+    },
+    {
+      "name": "no-runtime-errors",
+      "pass": true,
+      "detail": "pageErrors=0, console errors=0 (4 benign MediaPipe \"INFO: Created TensorFlow Lite XNNPACK delegate\" notices), lastEngineError=\"\", trackerErrors=0"
+    }
+  ],
+  "timings": {
+    "iframeReadyMs": 642,
+    "firstProcessedMs": 10730,
+    "toggleOffRelayMs": 634,
+    "totalMs": 25154
+  },
+  "phases": {
+    "raw": {
+      "rgb": [
+        5.9,
+        146.4,
+        2.3
+      ],
+      "selfDiff": 0.5,
+      "distinct": 4,
+      "samples": 4,
+      "resolution": [
+        1280,
+        720
+      ]
+    },
+    "processed": {
+      "rgb": [
+        75.8,
+        42.6,
+        37.5
+      ],
+      "diffVsRaw": 32.25,
+      "distinct": 8,
+      "samples": 8,
+      "engineCanvas": [
+        960,
+        540
+      ],
+      "engineRgb": [
+        75.2,
+        41.8,
+        36.8
+      ],
+      "engineVsMeetGridDiff": 0.47,
+      "processedFrames": 4,
+      "framesSeen": 4
+    },
+    "disabledAgain": {
+      "rgb": [
+        6.5,
+        147.2,
+        2.4
+      ],
+      "diffVsRaw": 0.84,
+      "diffVsProcessed": 31.77,
+      "distinct": 6,
+      "engineProcessedAfterToggle": 0
+    }
+  },
+  "cameraIframe": {
+    "stats": {
+      "initialised": true,
+      "frames": 25,
+      "processed": 25,
+      "character": "iron-man:ironman:#e62429#ffc53d#8ff4ff",
+      "enabled": true,
+      "quality": "balanced",
+      "fps": 5.4,
+      "tracking": {
+        "face": false,
+        "hands": 0,
+        "pose": false,
+        "segmentation": true
+      },
+      "errors": ""
+    },
+    "engine": {
+      "running": true,
+      "frames": 25,
+      "fps": 5.4,
+      "quality": "balanced",
+      "w": 960,
+      "h": 540,
+      "character": "iron-man",
+      "bypass": false,
+      "tracking": {
+        "face": "ready",
+        "hands": "ready",
+        "pose": "ready",
+        "segmentation": "ready",
+        "delegate": "CPU",
+        "errors": []
+      },
+      "trackRaw": {
+        "face": false,
+        "hands": 0,
+        "pose": false,
+        "segmentation": true
+      }
+    },
+    "diagnostics": {
+      "errors": "",
+      "trackerErrors": [],
+      "frames": 42,
+      "processed": 42,
+      "engineFrames": 42
+    }
+  },
+  "trackInfo": {
+    "videoTracks": 1,
+    "audioTracks": 1,
+    "video": {
+      "id": "4fc0ed0e-d047-426c-8d86-970cafb84db2",
+      "label": "A5jVECBE4DeLQeNakcAY2UDTfqk0P7M9eONXHosyq/Uh74Wz5L21+mpEXPcArP5lXAHDqZ9+l2qH7M4MrxO+xg==",
+      "kind": "video",
+      "readyState": "live",
+      "muted": false,
+      "enabled": true,
+      "settings": {
+        "aspectRatio": 1.7777777777777777,
+        "deviceId": "A5jVECBE4DeLQeNakcAY2UDTfqk0P7M9eONXHosyq/Uh74Wz5L21+mpEXPcArP5lXAHDqZ9+l2qH7M4MrxO+xg==",
+        "frameRate": 30,
+        "height": 720,
+        "resizeMode": "none",
+        "width": 1280
+      },
+      "contentHint": "motion"
+    },
+    "audio": {
+      "id": "2c1cad61-21c5-4ae3-940b-4e017428b0ce",
+      "label": "Fake Default Audio Input",
+      "kind": "audio",
+      "readyState": "live",
+      "muted": false,
+      "enabled": true,
+      "settings": {
+        "autoGainControl": true,
+        "channelCount": 1,
+        "deviceId": "default",
+        "echoCancellation": true,
+        "groupId": "e33c4e2f82cbe12f2d8e5ccbf2d3a11c1d0a0d582487d04e6b5270d19255d7ba",
+        "latency": 0.01,
+        "noiseSuppression": true,
+        "sampleRate": 48000,
+        "sampleSize": 16,
+        "voiceIsolation": false
+      }
+    }
+  },
+  "trackInfoAfter": {
+    "tracks": 2,
+    "video": {
+      "id": "4fc0ed0e-d047-426c-8d86-970cafb84db2",
+      "readyState": "live",
+      "muted": false,
+      "enabled": true,
+      "label": "A5jVECBE4DeLQeNakcAY2UDTfqk0P7M9eONXHosyq/Uh74Wz5L21+mpEXPcArP5lXAHDqZ9+l2qH7M4MrxO+xg=="
+    },
+    "audio": {
+      "id": "2c1cad61-21c5-4ae3-940b-4e017428b0ce",
+      "readyState": "live",
+      "muted": false,
+      "enabled": true,
+      "label": "Fake Default Audio Input",
+      "settings": {
+        "autoGainControl": true,
+        "channelCount": 1,
+        "deviceId": "default",
+        "echoCancellation": true,
+        "groupId": "e33c4e2f82cbe12f2d8e5ccbf2d3a11c1d0a0d582487d04e6b5270d19255d7ba",
+        "latency": 0.01,
+        "noiseSuppression": true,
+        "sampleRate": 48000,
+        "sampleSize": 16,
+        "voiceIsolation": false
+      }
+    }
+  },
+  "diagnostics": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "consoleBenign": [
+      "INFO: Created TensorFlow Lite XNNPACK delegate for CPU.",
+      "INFO: Created TensorFlow Lite XNNPACK delegate for CPU.",
+      "INFO: Created TensorFlow Lite XNNPACK delegate for CPU.",
+      "INFO: Created TensorFlow Lite XNNPACK delegate for CPU."
+    ],
+    "hookLog": []
+  },
+  "screenshots": [
+    "06-meet-harness.png"
+  ]
+}
